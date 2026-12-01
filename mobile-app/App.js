@@ -39,6 +39,42 @@ const STATUS_META = {
 
 const GENDER_OPTIONS = ['Male', 'Female'];
 
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+const MONTH_SHORT = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
 /* ---------------- KEYBOARD HEIGHT HOOK ---------------- */
 function useKeyboardHeight() {
   const [keyboardHeight, setKeyboardHeight] = useState(0);
@@ -140,6 +176,324 @@ function getDeadlineStatus(deadlineStr) {
   if (diffDays === 0) return { label: 'Closes Today', urgent: true, expired: false };
   if (diffDays <= 7) return { label: `${diffDays}d left (${deadlineStr})`, urgent: true, expired: false };
   return { label: deadlineStr, urgent: false, expired: false };
+}
+
+/* ---------------- BIRTHDATE CALENDAR PICKER MODAL ---------------- */
+function BirthdateCalendarModal({ visible, value, onSelect, onClose }) {
+  const today = useMemo(() => {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return now;
+  }, []);
+
+  const currentYear = today.getFullYear();
+  const maxAllowedYear = currentYear - 14;
+  const minAllowedYear = currentYear - 70;
+
+  const yearOptions = useMemo(() => {
+    const list = [];
+    for (let y = maxAllowedYear; y >= minAllowedYear; y--) {
+      list.push(y);
+    }
+    return list;
+  }, [maxAllowedYear, minAllowedYear]);
+
+  const [viewYear, setViewYear] = useState(2005);
+  const [viewMonth, setViewMonth] = useState(0);
+  const [pickerMode, setPickerMode] = useState('calendar'); // 'calendar' | 'month' | 'year'
+
+  useEffect(() => {
+    if (!visible) return;
+    setPickerMode('calendar');
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value || '')) {
+      const [y, m] = value.split('-').map(Number);
+      setViewYear(y);
+      setViewMonth(m - 1);
+    } else {
+      setViewYear(Math.min(2005, maxAllowedYear));
+      setViewMonth(0);
+    }
+  }, [visible, value, maxAllowedYear]);
+
+  const calendarCells = useMemo(() => {
+    const firstWeekday = new Date(viewYear, viewMonth, 1).getDay();
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const cells = [];
+
+    for (let i = 0; i < firstWeekday; i++) {
+      cells.push(null);
+    }
+    for (let day = 1; day <= daysInMonth; day++) {
+      cells.push(day);
+    }
+    while (cells.length % 7 !== 0) {
+      cells.push(null);
+    }
+    return cells;
+  }, [viewYear, viewMonth]);
+
+  const goPrevMonth = () => {
+    if (viewMonth === 0) {
+      if (viewYear > minAllowedYear) {
+        setViewYear((y) => y - 1);
+        setViewMonth(11);
+      }
+    } else {
+      setViewMonth((m) => m - 1);
+    }
+  };
+
+  const goNextMonth = () => {
+    if (viewMonth === 11) {
+      if (viewYear < maxAllowedYear) {
+        setViewYear((y) => y + 1);
+        setViewMonth(0);
+      }
+    } else {
+      setViewMonth((m) => m + 1);
+    }
+  };
+
+  const handlePickDay = (day) => {
+    const formatted = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
+    onSelect(formatted);
+    onClose();
+  };
+
+  const formattedHeaderValue = useMemo(() => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) {
+      return 'Tap your birth year, month, and day';
+    }
+    const [y, m, d] = value.split('-').map(Number);
+    return `${MONTH_NAMES[m - 1]} ${d}, ${y} (${value})`;
+  }, [value]);
+
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      onRequestClose={onClose}
+    >
+      <TouchableOpacity
+        style={styles.calendarBackdrop}
+        activeOpacity={1}
+        onPress={onClose}
+      >
+        <TouchableOpacity
+          activeOpacity={1}
+          style={styles.calendarCard}
+          onPress={() => {}}
+        >
+          {/* Top Civic Banner */}
+          <View style={styles.calendarHeader}>
+            <Text style={styles.calendarHeaderTitle}>Select Birthdate</Text>
+            <Text style={styles.calendarHeaderSub}>{formattedHeaderValue}</Text>
+          </View>
+
+          {/* Month & Year Navigation Bar */}
+          <View style={styles.calendarNavRow}>
+            <TouchableOpacity
+              style={styles.calendarArrowBtn}
+              onPress={goPrevMonth}
+              disabled={pickerMode !== 'calendar'}
+            >
+              <Text
+                style={[
+                  styles.calendarArrowText,
+                  pickerMode !== 'calendar' && { opacity: 0.3 },
+                ]}
+              >
+                ‹
+              </Text>
+            </TouchableOpacity>
+
+            <View style={styles.calendarPillsRow}>
+              <TouchableOpacity
+                style={[
+                  styles.calendarSelectorPill,
+                  pickerMode === 'month' && styles.calendarSelectorPillActive,
+                ]}
+                onPress={() =>
+                  setPickerMode((prev) => (prev === 'month' ? 'calendar' : 'month'))
+                }
+              >
+                <Text
+                  style={[
+                    styles.calendarSelectorPillText,
+                    pickerMode === 'month' &&
+                      styles.calendarSelectorPillTextActive,
+                  ]}
+                >
+                  {MONTH_NAMES[viewMonth]} ▾
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[
+                  styles.calendarSelectorPill,
+                  pickerMode === 'year' && styles.calendarSelectorPillActive,
+                ]}
+                onPress={() =>
+                  setPickerMode((prev) => (prev === 'year' ? 'calendar' : 'year'))
+                }
+              >
+                <Text
+                  style={[
+                    styles.calendarSelectorPillText,
+                    pickerMode === 'year' &&
+                      styles.calendarSelectorPillTextActive,
+                  ]}
+                >
+                  {viewYear} ▾
+                </Text>
+              </TouchableOpacity>
+            </View>
+
+            <TouchableOpacity
+              style={styles.calendarArrowBtn}
+              onPress={goNextMonth}
+              disabled={pickerMode !== 'calendar'}
+            >
+              <Text
+                style={[
+                  styles.calendarArrowText,
+                  pickerMode !== 'calendar' && { opacity: 0.3 },
+                ]}
+              >
+                ›
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          {/* View 1: Month Grid */}
+          {pickerMode === 'month' && (
+            <View style={styles.calendarSubGrid}>
+              {MONTH_SHORT.map((mLabel, idx) => {
+                const isSelected = idx === viewMonth;
+                return (
+                  <TouchableOpacity
+                    key={mLabel}
+                    style={[
+                      styles.calendarGridChip,
+                      isSelected && styles.calendarGridChipSelected,
+                    ]}
+                    onPress={() => {
+                      setViewMonth(idx);
+                      setPickerMode('calendar');
+                    }}
+                  >
+                    <Text
+                      style={[
+                        styles.calendarGridChipText,
+                        isSelected && styles.calendarGridChipTextSelected,
+                      ]}
+                    >
+                      {mLabel}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
+          )}
+
+          {/* View 2: Scrollable Birth Year Grid */}
+          {pickerMode === 'year' && (
+            <ScrollView
+              style={styles.calendarYearScroll}
+              contentContainerStyle={styles.calendarSubGrid}
+              showsVerticalScrollIndicator={true}
+            >
+              {yearOptions.map((yr) => {
+                const isSelected = yr === viewYear;
+                return (
+                  <TouchableOpacity
+                    key={yr}
+                    style={[
+                      styles.calendarGridChip,
+                      isSelected && styles.calendarGridChipSelected,
+                    ]}
+                    onPress={() => {
+                      setViewYear(yr);
+                      setPickerMode('calendar');
+                    }}
+                  >
+                    <Text
+                      style={[
+                        styles.calendarGridChipText,
+                        isSelected && styles.calendarGridChipTextSelected,
+                      ]}
+                    >
+                      {yr}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
+          )}
+
+          {/* View 3: Standard 7-Column Calendar Days */}
+          {pickerMode === 'calendar' && (
+            <View>
+              <View style={styles.calendarWeekRow}>
+                {WEEKDAYS.map((w) => (
+                  <Text key={w} style={styles.calendarWeekText}>
+                    {w}
+                  </Text>
+                ))}
+              </View>
+
+              <View style={styles.calendarGrid}>
+                {calendarCells.map((day, idx) => {
+                  if (!day) {
+                    return <View key={`empty-${idx}`} style={styles.calendarDayCell} />;
+                  }
+
+                  const candidateStr = `${viewYear}-${pad2(viewMonth + 1)}-${pad2(day)}`;
+                  const isSelected = value === candidateStr;
+                  const candidateDate = new Date(viewYear, viewMonth, day);
+                  const isFuture = candidateDate > today;
+
+                  return (
+                    <TouchableOpacity
+                      key={candidateStr}
+                      style={[
+                        styles.calendarDayCell,
+                        isSelected && styles.calendarDayCellSelected,
+                        isFuture && styles.calendarDayCellDisabled,
+                      ]}
+                      disabled={isFuture}
+                      onPress={() => handlePickDay(day)}
+                    >
+                      <Text
+                        style={[
+                          styles.calendarDayText,
+                          isSelected && styles.calendarDayTextSelected,
+                          isFuture && styles.calendarDayTextDisabled,
+                        ]}
+                      >
+                        {day}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </View>
+          )}
+
+          {/* Footer Action */}
+          <View style={styles.calendarFooterRow}>
+            <TouchableOpacity
+              style={styles.calendarCancelBtn}
+              onPress={onClose}
+            >
+              <Text style={styles.calendarCancelBtnText}>Close</Text>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
+      </TouchableOpacity>
+    </Modal>
+  );
 }
 
 export default function App() {
@@ -556,7 +910,6 @@ export default function App() {
         </Text>
       </View>
 
-      {/* Clean Institutional Header (LIVE badge removed for deployed app appearance) */}
       <View style={[styles.header, isHomeTyping && styles.headerCompact]}>
         <View style={styles.headerTopRow}>
           <View style={styles.headerBrandRow}>
@@ -1262,6 +1615,7 @@ function AuthScreen() {
   const [firstName, setFirstName] = useState('');
   const [middleInitial, setMiddleInitial] = useState('');
   const [birthdate, setBirthdate] = useState('');
+  const [birthdateModalOpen, setBirthdateModalOpen] = useState(false);
   const [age, setAge] = useState('');
   const [gender, setGender] = useState('');
   const [genderDropdownOpen, setGenderDropdownOpen] = useState(false);
@@ -1283,7 +1637,7 @@ function AuthScreen() {
     }, 140);
   };
 
-  const handleBirthdateChange = (val) => {
+  const handleBirthdateSelect = (val) => {
     setBirthdate(val);
     const computed = calculateAgeFromBirthdate(val.trim());
     if (computed !== null) {
@@ -1305,8 +1659,8 @@ function AuthScreen() {
     const computedAge = calculateAgeFromBirthdate(cleanBirth);
     if (computedAge === null) {
       Alert.alert(
-        'Invalid Birthdate',
-        'Please enter your Birthdate in YYYY-MM-DD format (e.g., 2005-08-24).'
+        'Birthdate Required',
+        'Please select your Birthdate from the calendar.'
       );
       return false;
     }
@@ -1685,17 +2039,24 @@ function AuthScreen() {
                     }}
                   >
                     <View style={{ flex: 2 }}>
-                      <Text style={styles.fieldLabel}>
-                        Birthdate (YYYY-MM-DD) *
-                      </Text>
-                      <TextInput
-                        style={styles.input}
-                        placeholder="2005-08-24"
-                        placeholderTextColor="#94A3B8"
-                        value={birthdate}
-                        onChangeText={handleBirthdateChange}
-                        onFocus={() => scrollToField('birthdate')}
-                      />
+                      <Text style={styles.fieldLabel}>Birthdate *</Text>
+                      <TouchableOpacity
+                        style={styles.dropdownTrigger}
+                        onPress={() => {
+                          Keyboard.dismiss();
+                          setBirthdateModalOpen(true);
+                        }}
+                      >
+                        <Text
+                          style={[
+                            styles.dropdownTriggerText,
+                            !birthdate && { color: '#94A3B8' },
+                          ]}
+                        >
+                          {birthdate || 'Select Birthdate'}
+                        </Text>
+                        <Text style={styles.dropdownChevron}>📅</Text>
+                      </TouchableOpacity>
                     </View>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.fieldLabel}>Age *</Text>
@@ -1919,6 +2280,15 @@ function AuthScreen() {
         </ScrollView>
       </KeyboardAvoidingView>
 
+      {/* Birthdate Calendar Modal */}
+      <BirthdateCalendarModal
+        visible={birthdateModalOpen}
+        value={birthdate}
+        onSelect={handleBirthdateSelect}
+        onClose={() => setBirthdateModalOpen(false)}
+      />
+
+      {/* Gender Dropdown Modal */}
       <Modal
         visible={genderDropdownOpen}
         transparent
@@ -1975,6 +2345,7 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
   const [firstName, setFirstName] = useState(profile?.firstName || '');
   const [middleInitial, setMiddleInitial] = useState(profile?.middleInitial || '');
   const [birthdate, setBirthdate] = useState(profile?.birthdate || '');
+  const [birthdateModalOpen, setBirthdateModalOpen] = useState(false);
   const [age, setAge] = useState(profile?.age ? String(profile.age) : '');
   const [gender, setGender] = useState(profile?.sex || '');
   const [genderDropdownOpen, setGenderDropdownOpen] = useState(false);
@@ -2003,7 +2374,7 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
     }, 140);
   };
 
-  const handleBirthdateChange = (val) => {
+  const handleBirthdateSelect = (val) => {
     setBirthdate(val);
     const computed = calculateAgeFromBirthdate(val.trim());
     if (computed !== null) setAge(String(computed));
@@ -2030,8 +2401,8 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
     const computedAge = calculateAgeFromBirthdate(cleanBirth);
     if (computedAge === null) {
       Alert.alert(
-        'Invalid Birthdate',
-        'Please enter your Birthdate in YYYY-MM-DD format (e.g., 2005-08-24).'
+        'Birthdate Required',
+        'Please select your Birthdate from the calendar.'
       );
       return;
     }
@@ -2338,14 +2709,24 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
             }}
           >
             <View style={{ flex: 2 }}>
-              <Text style={styles.label}>Birthdate (YYYY-MM-DD) *</Text>
-              <TextInput
-                style={styles.input}
-                value={birthdate}
-                onChangeText={handleBirthdateChange}
-                placeholder="2005-08-24"
-                onFocus={() => scrollToProfileField('profBirth')}
-              />
+              <Text style={styles.label}>Birthdate *</Text>
+              <TouchableOpacity
+                style={styles.dropdownTrigger}
+                onPress={() => {
+                  Keyboard.dismiss();
+                  setBirthdateModalOpen(true);
+                }}
+              >
+                <Text
+                  style={[
+                    styles.dropdownTriggerText,
+                    !birthdate && { color: '#94A3B8' },
+                  ]}
+                >
+                  {birthdate || 'Select Birthdate'}
+                </Text>
+                <Text style={styles.dropdownChevron}>📅</Text>
+              </TouchableOpacity>
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.label}>Age *</Text>
@@ -2443,6 +2824,15 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
           <Text style={styles.logoutBtnText}>Sign Out</Text>
         </TouchableOpacity>
 
+        {/* Birthdate Calendar Modal */}
+        <BirthdateCalendarModal
+          visible={birthdateModalOpen}
+          value={birthdate}
+          onSelect={handleBirthdateSelect}
+          onClose={() => setBirthdateModalOpen(false)}
+        />
+
+        {/* Gender Dropdown Modal */}
         <Modal
           visible={genderDropdownOpen}
           transparent
@@ -3106,7 +3496,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   dropdownTriggerText: { fontSize: 14, color: '#0F172A', fontWeight: '500' },
-  dropdownChevron: { fontSize: 12, color: '#64748B' },
+  dropdownChevron: { fontSize: 13, color: '#64748B' },
   dropdownBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(15, 23, 42, 0.5)',
@@ -3138,6 +3528,178 @@ const styles = StyleSheet.create({
   dropdownOptionText: { fontSize: 15, color: '#1E293B', fontWeight: '600' },
   dropdownOptionTextSelected: { color: '#0F766E', fontWeight: '700' },
   dropdownCheck: { fontSize: 15, fontWeight: '800', color: '#0F766E' },
+  /* Calendar Modal Styles */
+  calendarBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(15, 23, 42, 0.58)',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  calendarCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 18,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  calendarHeader: {
+    backgroundColor: '#0F766E',
+    paddingHorizontal: 18,
+    paddingVertical: 14,
+  },
+  calendarHeaderTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: '#FFFFFF',
+  },
+  calendarHeaderSub: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#CCFBF1',
+    marginTop: 2,
+  },
+  calendarNavRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F1F5F9',
+  },
+  calendarArrowBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    backgroundColor: '#F1F5F9',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  calendarArrowText: {
+    fontSize: 20,
+    fontWeight: '800',
+    color: '#0F172A',
+    lineHeight: 22,
+  },
+  calendarPillsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  calendarSelectorPill: {
+    backgroundColor: '#F0FDFA',
+    borderWidth: 1,
+    borderColor: '#99F6E4',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+  },
+  calendarSelectorPillActive: {
+    backgroundColor: '#0F766E',
+    borderColor: '#0F766E',
+  },
+  calendarSelectorPillText: {
+    fontSize: 13,
+    fontWeight: '800',
+    color: '#0F766E',
+  },
+  calendarSelectorPillTextActive: {
+    color: '#FFFFFF',
+  },
+  calendarWeekRow: {
+    flexDirection: 'row',
+    paddingHorizontal: 12,
+    paddingTop: 10,
+    paddingBottom: 4,
+  },
+  calendarWeekText: {
+    flex: 1,
+    textAlign: 'center',
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#64748B',
+  },
+  calendarGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingHorizontal: 12,
+    paddingBottom: 8,
+  },
+  calendarDayCell: {
+    width: '14.285%',
+    aspectRatio: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 10,
+  },
+  calendarDayCellSelected: {
+    backgroundColor: '#0F766E',
+  },
+  calendarDayCellDisabled: {
+    opacity: 0.3,
+  },
+  calendarDayText: {
+    fontSize: 13,
+    fontWeight: '600',
+    color: '#0F172A',
+  },
+  calendarDayTextSelected: {
+    color: '#FFFFFF',
+    fontWeight: '800',
+  },
+  calendarDayTextDisabled: {
+    color: '#94A3B8',
+  },
+  calendarYearScroll: {
+    maxHeight: 240,
+  },
+  calendarSubGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    padding: 12,
+    gap: 8,
+    justifyContent: 'space-between',
+  },
+  calendarGridChip: {
+    width: '30.5%',
+    paddingVertical: 11,
+    borderRadius: 10,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    alignItems: 'center',
+  },
+  calendarGridChipSelected: {
+    backgroundColor: '#0F766E',
+    borderColor: '#0F766E',
+  },
+  calendarGridChipText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#1E293B',
+  },
+  calendarGridChipTextSelected: {
+    color: '#FFFFFF',
+  },
+  calendarFooterRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#F1F5F9',
+  },
+  calendarCancelBtn: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 8,
+    backgroundColor: '#F1F5F9',
+  },
+  calendarCancelBtnText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#334155',
+  },
   navBtnRow: { flexDirection: 'row', gap: 10, marginTop: 12 },
   secondaryBtn: {
     backgroundColor: '#E2E8F0',
