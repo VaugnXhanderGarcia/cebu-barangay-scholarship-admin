@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "Cebu Barangay Scholar",
+    "slug": "cebu-scholarship-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cebu.barangayscholar"
+    },
+    "android": {
+      "package": "com.cebu.barangayscholar",
+      "adaptiveIcon": {
+        "backgroundColor": "#0F766E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c05a130e-8190-47d7-a0c5-a8a5f182dfe6"
+      }
+    }
+  }
+}
