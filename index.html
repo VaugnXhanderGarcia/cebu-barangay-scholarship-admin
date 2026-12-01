@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cebu Barangay Scholarship Finder — Official LGU &amp; SK Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #F4F7F9; }
+    .modal-backdrop { background-color: rgba(15, 23, 42, 0.6); backdrop-filter: blur(3px); }
+    .civic-pattern { background-image: radial-gradient(rgba(15, 118, 110, 0.08) 1px, transparent 1px); background-size: 20px 20px; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased overflow-x-hidden selection:bg-teal-700 selection:text-white">
+
+  <!-- ==================== OFFICIAL PHILIPPINE LGU TOP MASTHEAD ==================== -->
+  <div class="sticky top-0 z-50 bg-emerald-950 text-emerald-100 border-b border-emerald-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <div class="flex items-center gap-2 font-semibold tracking-wide uppercase">
+        <span class="inline-flex items-center gap-1 text-amber-300">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.8 8.5L22 9.2L16.5 13.9L18.2 21L12 17.3L5.8 21L7.5 13.9L2 9.2L9.2 8.5L12 2Z"/>
+          </svg>
+          Republic of the Philippines
+        </span>
+        <span class="text-emerald-600">•</span>
+        <span class="text-emerald-200">Cebu Barangay &amp; SK Scholarship Finder Portal</span>
+      </div>
+      <div class="flex items-center gap-3 text-emerald-300 font-medium">
+        <span class="hidden sm:inline">RA 10173 Data Privacy Protected</span>
+        <span class="hidden sm:inline text-emerald-700">|</span>
+        <span id="pstClock" class="font-mono text-[11px] text-emerald-100">PST • Cebu, PH</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OFFICIAL LANDING & ADMIN PORTAL ACCESS ==================== -->
+  <div id="authSection" class="min-h-[calc(100vh-32px)] flex flex-col justify-between civic-pattern">
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-700 to-emerald-900 text-white flex items-center justify-center shadow-sm ring-2 ring-amber-400/70 shrink-0">
+            <svg class="w-7 h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8l10 5 10-5-10-5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v5.5c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5.5" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 8v6" />
+            </svg>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+              Sangguniang Kabataan &amp; Barangay Educational Assistance Office
+            </p>
+            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+              Cebu Barangay Scholarship Finder
+            </h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Live Firebase Sync
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold">
+          <svg class="w-4 h-4 text-teal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          Centralized Community Scholarship Directory &amp; Verification
+        </div>
+
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight tracking-tight">
+          Empowering Cebuano Youth Through Transparent Barangay Scholarships
+        </h2>
+
+        <p class="text-base text-slate-600 leading-relaxed max-w-2xl">
+          The official administrative control center for Barangay Officials and SK Councils to publish community educational grants, verify student residency and School IDs, and deliver real-time application updates directly to students' mobile devices.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Barangay Scoping</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              Automatically matches registered students to Cebu Citywide or barangay-specific educational grants.
+            </p>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">1-Grant Fair Policy</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              Enforces unique School ID and identity locks so every deserving student gets an equal opportunity.
+            </p>
+          </div>
+
+          <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm">
+            <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900">Live App Sync</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              Real-time slot counters, official advisories, and approval remarks sync instantly to mobile.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="w-full max-w-md mx-auto bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+          <div class="bg-gradient-to-r from-teal-800 to-emerald-900 px-7 py-5 text-white">
+            <div class="flex items-center gap-2 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              Authorized Personnel Only
+            </div>
+            <h2 class="text-xl font-extrabold mt-1">Barangay &amp; SK Admin Portal</h2>
+            <p id="authSubtitle" class="text-xs text-teal-100 mt-1">
+              Sign in with your Barangay Admin account to verify applicants and manage grants.
+            </p>
+          </div>
+
+          <div class="p-7">
+            <div id="authError" class="hidden mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-medium text-red-700"></div>
+
+            <form id="authForm" class="space-y-4">
+              <div id="registerFields" class="hidden space-y-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Admin Full Name *</label>
+                  <input id="regName" type="text" placeholder="e.g., Hon. Maria Santos (SK Chair)"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Assigned Barangay / Office *</label>
+                  <input id="regBarangay" type="text" placeholder="e.g., Barangay Lahug / Cebu City"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Official Access Code *</label>
+                  <input id="regCode" type="password" placeholder="Enter code: CEBU2026"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Official Email Address *</label>
+                <input id="authEmail" type="email" required placeholder="admin@barangay.gov.ph"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Password *</label>
+                <input id="authPassword" type="password" required placeholder="••••••••"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              </div>
+
+              <button id="authSubmitBtn" type="submit"
+                class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition cursor-pointer shadow-sm">
+                Sign In to Admin Workspace
+              </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 text-center">
+              <button id="toggleAuthModeBtn" type="button" class="text-xs font-bold text-teal-700 hover:text-teal-900 hover:underline cursor-pointer">
+                Need an Official Admin Account? Register Here
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 sm:px-6 text-xs text-slate-500">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <p>© 2026 Cebu Barangay Scholarship Finder • Local Youth &amp; Education Support System</p>
+        <p class="font-medium text-slate-600">Synced with Cebu Barangay Scholar Mobile App</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MAIN ADMIN WORKSPACE ==================== -->
+  <div id="dashboardSection" class="hidden min-h-[calc(100vh-32px)] flex flex-col lg:flex-row">
+
+    <!-- Hover-Expandable Left Sidebar Navigation -->
+    <aside id="adminSidebar"
+      class="group w-full lg:w-16 lg:hover:w-64 lg:fixed lg:top-8 lg:bottom-0 lg:left-0 z-40 bg-gradient-to-b from-teal-900 via-teal-900 to-emerald-950 text-white flex flex-col justify-between shrink-0 border-b lg:border-b-0 lg:border-r border-teal-800 transition-all duration-300 ease-out overflow-hidden shadow-md lg:hover:shadow-2xl">
+
+      <div class="hidden lg:flex items-center justify-center pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 w-3.5 h-12 bg-teal-800/95 border-y border-l border-teal-600/60 rounded-l-md text-amber-300 group-hover:opacity-0 transition-opacity duration-200">
+        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </div>
+
+      <div>
+        <div class="px-3 py-4 border-b border-teal-800/80 flex items-center justify-between lg:justify-start gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center shadow-inner ring-2 ring-amber-400/60 shrink-0">
+              <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L2 8l10 5 10-5-10-5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5v5.5c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5v-5.5" />
+              </svg>
+            </div>
+            <div class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap overflow-hidden">
+              <h1 class="font-extrabold text-base leading-tight tracking-tight">Cebu Scholar Finder</h1>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Live Firebase Sync</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-4 pt-4 pb-1 hidden lg:block lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap overflow-hidden">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-teal-400">Scholarship Management</p>
+        </div>
+
+        <nav class="p-2.5 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-1.5">
+          <button data-tab="applications" title="Student Applications"
+            class="tab-btn relative flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-teal-700 text-white transition cursor-pointer shadow-sm">
+            <span class="flex items-center gap-3.5 min-w-0">
+              <span class="relative shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+                <span id="navPendingDot" class="hidden lg:block lg:group-hover:opacity-0 transition-opacity absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400"></span>
+              </span>
+              <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">Applications</span>
+            </span>
+            <span id="navPendingBadge" class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-400 text-slate-900 shrink-0">0</span>
+          </button>
+
+          <button data-tab="scholarships" title="Manage Scholarships"
+            class="tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-teal-100 hover:bg-teal-800/70 transition cursor-pointer">
+            <span class="flex items-center gap-3.5 min-w-0">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+              </svg>
+              <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">Scholarships</span>
+            </span>
+            <span id="navSchBadge" class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-950/70 text-teal-200 shrink-0">0</span>
+          </button>
+
+          <button data-tab="announcements" title="Barangay Advisories"
+            class="tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-teal-100 hover:bg-teal-800/70 transition cursor-pointer">
+            <span class="flex items-center gap-3.5 min-w-0">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+              </svg>
+              <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">Advisories</span>
+            </span>
+          </button>
+
+          <button data-tab="students" title="Registered Students"
+            class="tab-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-teal-100 hover:bg-teal-800/70 transition cursor-pointer">
+            <span class="flex items-center gap-3.5 min-w-0">
+              <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">Students</span>
+            </span>
+            <span id="navStuBadge" class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-950/70 text-teal-200 shrink-0">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Admin Profile & Sign Out (Seed button removed for clean production look) -->
+      <div class="p-3 border-t border-teal-800/80 space-y-2.5 bg-emerald-950/50">
+        <div class="flex items-center gap-3 p-0.5 rounded-xl">
+          <div id="adminAvatarInitials" class="w-9 h-9 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs flex items-center justify-center shrink-0">
+            AD
+          </div>
+          <div class="min-w-0 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap overflow-hidden">
+            <p id="adminInfoName" class="text-xs font-bold text-white truncate">Barangay Admin</p>
+            <p id="adminInfoBarangay" class="text-[11px] text-teal-300 truncate">Cebu City</p>
+          </div>
+        </div>
+
+        <button id="logoutBtn" type="button" title="Sign Out"
+          class="w-full px-2.5 py-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-200 text-xs font-semibold border border-red-400/20 transition cursor-pointer flex items-center gap-3 overflow-hidden">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+          <span class="lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-16">
+      <!-- Top Context Header with Always-Visible Live Firebase Sync Pill -->
+      <header class="bg-white border-b border-slate-200 px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 mb-0.5">
+            <span>Cebu Barangay Scholarship Finder</span>
+            <span>/</span>
+            <span class="text-teal-700">Official Admin Control Center</span>
+          </div>
+          <h2 id="pageHeaderTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">Student Applications</h2>
+          <p id="pageHeaderSubtitle" class="text-xs text-slate-500">Review system-verified student submissions, update statuses, and manage slot allocations.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Always-Visible Live Firebase Sync Status Badge -->
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Live Firebase Sync
+          </span>
+
+          <button id="quickPostSchBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold border border-teal-200 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            Post New Grant
+          </button>
+
+          <button id="quickAddStudentBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition cursor-pointer shadow-sm">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+            Register Student
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 space-y-6">
+
+        <!-- KPI Summary Cards -->
+        <section class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-t-teal-600 shadow-sm">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Open Grants</p>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-teal-50 text-teal-700">ACTIVE</span>
+            </div>
+            <p id="kpiScholarships" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">0</p>
+            <p id="kpiScholarshipsSub" class="text-xs text-slate-500 mt-1">0 total grants posted</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-t-emerald-600 shadow-sm">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Slots Remaining</p>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-50 text-emerald-700">QUOTA</span>
+            </div>
+            <p id="kpiSlots" class="text-2xl sm:text-3xl font-extrabold text-teal-700 mt-2">0</p>
+            <p id="kpiSlotsSub" class="text-xs text-slate-500 mt-1">0 of 0 slots filled</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-t-amber-500 shadow-sm">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Applications</p>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-50 text-amber-700">QUEUE</span>
+            </div>
+            <p id="kpiApplications" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">0</p>
+            <p id="kpiPendingSub" class="text-xs text-amber-600 font-semibold mt-1">0 pending review</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 border-t-4 border-t-blue-600 shadow-sm">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wide">Verified Students</p>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-50 text-blue-700">ID LOCKED</span>
+            </div>
+            <p id="kpiStudents" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">0</p>
+            <p class="text-xs text-slate-500 mt-1">Unique School ID &amp; Identity</p>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 1: APPLICATIONS ==================== -->
+        <section id="tab-applications" class="tab-panel space-y-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-xs text-slate-600">
+              <span class="w-2 h-2 rounded-full bg-teal-600 shrink-0"></span>
+              <span><strong class="text-slate-800">1-Scholarship Policy Active:</strong> Approving an applicant automatically deducts 1 slot and updates their mobile status tracker.</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="appSearchInput" type="text" placeholder="Search name, School ID, university, grant..."
+                class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
+              <select id="appStatusFilter"
+                class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending Review</option>
+                <option value="for_interview">For Interview</option>
+                <option value="approved">Approved</option>
+                <option value="needs_revision">Needs Revision</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                    <th class="py-3.5 px-4">Applicant Identity &amp; School ID</th>
+                    <th class="py-3.5 px-4">Scholarship Applied</th>
+                    <th class="py-3.5 px-4">Decision Status</th>
+                    <th class="py-3.5 px-4">Barangay Remarks (Live on App)</th>
+                    <th class="py-3.5 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="applicationsTableBody" class="divide-y divide-slate-100 text-sm">
+                  <tr>
+                    <td colspan="5" class="py-10 text-center text-slate-400">Waiting for applications...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: SCHOLARSHIPS ==================== -->
+        <section id="tab-scholarships" class="tab-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 h-fit shadow-sm">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                <h3 class="text-base font-extrabold text-slate-900">Publish New Scholarship</h3>
+              </div>
+              <p class="text-xs text-slate-500 mb-4">Published grants appear immediately in the student mobile app.</p>
+
+              <form id="scholarshipForm" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Scholarship Title *</label>
+                  <input id="schTitle" type="text" required placeholder="e.g., Cebu City College Scholarship (CCCSP)"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Provider / Sponsor *</label>
+                  <input id="schProvider" type="text" required placeholder="e.g., Cebu City Government / SK Lahug"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Barangay Scope *</label>
+                    <input id="schScope" type="text" required placeholder="All Cebu City or Lahug"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Total Slots *</label>
+                    <input id="schSlots" type="number" min="1" required placeholder="50"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Min. GWA (0 = Any)</label>
+                    <input id="schMinGwa" type="number" step="any" min="0" max="100" value="85"
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">Deadline *</label>
+                    <input id="schDeadline" type="date" required
+                      class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+                  <select id="schStatus"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+                    <option value="open">Open for Applications</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Overview / Description</label>
+                  <textarea id="schDescription" rows="2" placeholder="Tuition coverage, book allowance, and eligibility details..."
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">
+                    Requirements (One per line — becomes checklist on app)
+                  </label>
+                  <textarea id="schRequirements" rows="4"
+                    placeholder="Barangay Certificate of Residency&#10;COMELEC Voter's Certification&#10;PSA Birth Certificate&#10;Latest Report Card / GWA"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition cursor-pointer shadow-sm">
+                  Publish Scholarship
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-2 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">Posted Scholarship Programs</h3>
+                <span id="schCountBadge" class="text-xs font-semibold text-slate-500">0 programs</span>
+              </div>
+              <div id="scholarshipsGrid" class="space-y-3">
+                <div class="bg-white p-10 rounded-2xl border border-slate-200 text-center text-slate-400 text-sm">
+                  No scholarships posted yet. Use the form on the left to add one.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: ANNOUNCEMENTS ==================== -->
+        <section id="tab-announcements" class="tab-panel hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 h-fit shadow-sm">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <h3 class="text-base font-extrabold text-slate-900">Broadcast Barangay Advisory</h3>
+              </div>
+              <p class="text-xs text-slate-500 mb-4">Active advisories pin automatically to the top banner of the mobile app.</p>
+
+              <form id="announcementForm" class="space-y-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Advisory Message *</label>
+                  <textarea id="annMessage" rows="3" required
+                    placeholder="e.g., Barangay Hall clearance desk is open until 5:00 PM today for scholarship applicants."
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+                </div>
+                <button type="submit"
+                  class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm transition cursor-pointer shadow-sm">
+                  Post Live Banner
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-2 space-y-3" id="announcementsList">
+              <div class="bg-white p-10 rounded-2xl border border-slate-200 text-center text-slate-400 text-sm">
+                No announcements posted yet.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 4: STUDENTS ==================== -->
+        <section id="tab-students" class="tab-panel hidden space-y-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <input id="studentSearchInput" type="text" placeholder="Search registered student by name, School ID, university, or barangay..."
+              class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            <button id="openAddStudentModalBtn" type="button"
+              class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition cursor-pointer shrink-0 shadow-sm">
+              + Register Student
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                    <th class="py-3.5 px-4">Student Full Name</th>
+                    <th class="py-3.5 px-4">School ID &amp; University</th>
+                    <th class="py-3.5 px-4">Age / Gender / Birthdate</th>
+                    <th class="py-3.5 px-4">Barangay &amp; Email</th>
+                    <th class="py-3.5 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody" class="divide-y divide-slate-100 text-sm">
+                  <tr>
+                    <td colspan="5" class="py-10 text-center text-slate-400">No students registered yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="bg-white border-t border-slate-200 px-4 sm:px-8 py-3.5 text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <span>Cebu Barangay Scholarship Finder • Official LGU &amp; SK Student Assistance Registry</span>
+          <span class="text-teal-700 font-semibold">Real-Time Mobile App Sync Enabled</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== IN-PLACE EDIT SCHOLARSHIP MODAL ==================== -->
+  <div id="editScholarshipModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Edit Scholarship Details</h3>
+          <p class="text-xs text-slate-500">Changes sync immediately to the student mobile app.</p>
+        </div>
+        <button id="closeEditModalXBtn" type="button" aria-label="Close modal"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 flex items-center justify-center font-bold text-base transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="editScholarshipForm" novalidate class="p-6 space-y-3.5 overflow-y-auto">
+        <div id="editSchError" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-xs font-medium text-red-700"></div>
+        <input type="hidden" id="modalEditSchId" value="" />
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Scholarship Title *</label>
+          <input id="modalSchTitle" type="text"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Provider / Sponsor *</label>
+          <input id="modalSchProvider" type="text"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Barangay Scope *</label>
+            <input id="modalSchScope" type="text"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Total Slots *</label>
+            <input id="modalSchSlots" type="number" min="1"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Filled Slots</label>
+            <input id="modalSchFilledSlots" type="number" min="0"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Min. GWA (0 = Any)</label>
+            <input id="modalSchMinGwa" type="number" step="any" min="0" max="100"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Deadline</label>
+            <input id="modalSchDeadline" type="date"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+            <select id="modalSchStatus"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="open">Open</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Overview / Description</label>
+          <textarea id="modalSchDescription" rows="2"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">
+            Requirements (One per line)
+          </label>
+          <textarea id="modalSchRequirements" rows="4"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" id="cancelEditModalBtn"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="saveEditSchBtn"
+            class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition cursor-pointer">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MULTI-STEP REGISTER STUDENT MODAL ==================== -->
+  <div id="addStudentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Register New Student</h3>
+          <p id="addStudentStepSubtitle" class="text-xs font-semibold text-teal-700">Personal Information</p>
+        </div>
+        <button id="closeAddStudentModalXBtn" type="button" aria-label="Close modal"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 flex items-center justify-center font-bold text-base transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="px-6 pt-4 grid grid-cols-3 gap-2">
+        <div id="stuProg1" class="h-1.5 rounded-full bg-teal-700 transition-all"></div>
+        <div id="stuProg2" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+        <div id="stuProg3" class="h-1.5 rounded-full bg-slate-200 transition-all"></div>
+      </div>
+
+      <form id="addStudentForm" novalidate class="p-6 space-y-3.5 overflow-y-auto">
+        <div id="addStudentError" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-xs font-medium text-red-700"></div>
+
+        <div id="addStudentPage1" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Last Name *</label>
+            <input id="newStudentLastName" type="text" placeholder="Dela Cruz"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">First Name *</label>
+              <input id="newStudentFirstName" type="text" placeholder="Juan"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">M.I. (Optional)</label>
+              <input id="newStudentMI" type="text" maxlength="4" placeholder="A"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div class="col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Birthdate *</label>
+              <input id="newStudentBirthdate" type="date"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Age *</label>
+              <input id="newStudentAge" type="number" min="14" max="70" placeholder="20"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Gender *</label>
+            <select id="newStudentSex"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" id="cancelAddStudentModalBtn"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+              Cancel
+            </button>
+            <button type="button" id="stuNextToPage2Btn"
+              class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition cursor-pointer">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <div id="addStudentPage2" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">School ID *</label>
+            <input id="newStudentSchoolId" type="text" placeholder="e.g., 23-104921"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">University Attended *</label>
+            <input id="newStudentUniversity" type="text" placeholder="e.g., University of Cebu"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Barangay *</label>
+            <input id="newStudentBarangay" type="text" placeholder="e.g., Lahug"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+            <button type="button" id="stuBackToPage1Btn"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+              ← Back
+            </button>
+            <button type="button" id="stuNextToPage3Btn"
+              class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition cursor-pointer">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <div id="addStudentPage3" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address *</label>
+            <input id="newStudentEmail" type="email" placeholder="student@email.com"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password (min. 6 characters) *</label>
+            <input id="newStudentPassword" type="password" placeholder="••••••••"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Confirm Password *</label>
+            <input id="newStudentConfirmPassword" type="password" placeholder="Re-enter password"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+            <button type="button" id="stuBackToPage2Btn"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+              ← Back
+            </button>
+            <button type="submit" id="submitAddStudentBtn"
+              class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition cursor-pointer">
+              Create Student Account
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT STUDENT MODAL ==================== -->
+  <div id="editStudentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/80">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Edit Student Profile</h3>
+          <p class="text-xs text-slate-500">Updates sync immediately to Firebase Realtime Database and the mobile app.</p>
+        </div>
+        <button id="closeEditStudentModalXBtn" type="button" aria-label="Close modal"
+          class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 flex items-center justify-center font-bold text-base transition cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="editStudentForm" class="p-6 space-y-3.5 overflow-y-auto">
+        <input type="hidden" id="editStudentUid" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Last Name *</label>
+            <input id="editStudentLastName" type="text" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">First Name *</label>
+            <input id="editStudentFirstName" type="text" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">M.I.</label>
+            <input id="editStudentMI" type="text" maxlength="4"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Birthdate *</label>
+            <input id="editStudentBirthdate" type="date" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Age *</label>
+            <input id="editStudentAge" type="number" min="14" max="70" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Gender *</label>
+            <select id="editStudentSex" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-600">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">School ID *</label>
+            <input id="editStudentSchoolId" type="text" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Barangay *</label>
+            <input id="editStudentBarangay" type="text" required
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">University Attended *</label>
+          <input id="editStudentUniversity" type="text" required
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address</label>
+          <input id="editStudentEmail" type="email" disabled
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-500 text-sm" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" id="cancelEditStudentModalBtn"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition cursor-pointer">
+            Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- ==================== FIREBASE & PORTAL LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      deleteUser,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      push,
+      update,
+      remove,
+      onValue,
+      get
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCQaySZ6uyU93eHzI3RbWTQEI7fhfzqh_Y",
+      authDomain: "scholarship-5e911.firebaseapp.com",
+      databaseURL: "https://scholarship-5e911-default-rtdb.firebaseio.com",
+      projectId: "scholarship-5e911",
+      storageBucket: "scholarship-5e911.firebasestorage.app",
+      messagingSenderId: "1026249151624",
+      appId: "1:1026249151624:web:b219041514eb94e47dfb3d",
+      measurementId: "G-8TX8F3J1EE"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const secondaryApp = initializeApp(firebaseConfig, "StudentCreator");
+    const secondaryAuth = getAuth(secondaryApp);
+    const secondaryDb = getDatabase(secondaryApp);
+
+    let isRegisterMode = false;
+    let scholarshipsMap = {};
+    let applicationsMap = {};
+    let announcementsMap = {};
+    let usersMap = {};
+
+    function updatePstClock() {
+      const el = document.getElementById("pstClock");
+      if (!el) return;
+      try {
+        const formatted = new Intl.DateTimeFormat("en-PH", {
+          timeZone: "Asia/Manila",
+          month: "short",
+          day: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        }).format(new Date());
+        el.textContent = `PST • ${formatted}`;
+      } catch (_) {
+        el.textContent = "PST • Cebu, PH";
+      }
+    }
+    updatePstClock();
+    setInterval(updatePstClock, 1000);
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getInitials(nameStr) {
+      const parts = String(nameStr || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "ST";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function normalizeSchoolId(schoolId) {
+      return String(schoolId || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    }
+
+    function buildIdentityKey(lastName, firstName, birthdate) {
+      const cleanLast = String(lastName || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const cleanFirst = String(firstName || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const cleanBirth = String(birthdate || "").trim();
+      return `${cleanLast}_${cleanFirst}_${cleanBirth}`;
+    }
+
+    function formatFullName(firstName, middleInitial, lastName) {
+      const f = String(firstName || "").trim();
+      const miRaw = String(middleInitial || "").trim().replace(/\.+$/, "");
+      const l = String(lastName || "").trim();
+      return miRaw ? `${f} ${miRaw}. ${l}` : `${f} ${l}`;
+    }
+
+    function calculateAgeFromBirthdate(birthdateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(birthdateStr)) return null;
+      const [y, m, d] = birthdateStr.split("-").map(Number);
+      const dob = new Date(y, m - 1, d);
+      if (dob.getFullYear() !== y || dob.getMonth() !== m - 1 || dob.getDate() !== d) return null;
+      const today = new Date();
+      let age = today.getFullYear() - y;
+      const monthDiff = today.getMonth() - (m - 1);
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < d)) age--;
+      return age >= 0 && age <= 120 ? age : null;
+    }
+
+    function getDeadlineUrgency(deadlineStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(deadlineStr || "")) return { urgent: false, expired: false };
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const [y, m, d] = deadlineStr.split("-").map(Number);
+      const target = new Date(y, m - 1, d);
+      const diffDays = Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+      return { urgent: diffDays >= 0 && diffDays <= 7, expired: diffDays < 0 };
+    }
+
+    // ==================== AUTH UI & HANDLERS ====================
+    const authSection = document.getElementById("authSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const authForm = document.getElementById("authForm");
+    const authError = document.getElementById("authError");
+    const registerFields = document.getElementById("registerFields");
+    const toggleAuthModeBtn = document.getElementById("toggleAuthModeBtn");
+    const authSubmitBtn = document.getElementById("authSubmitBtn");
+    const authSubtitle = document.getElementById("authSubtitle");
+
+    toggleAuthModeBtn.addEventListener("click", () => {
+      isRegisterMode = !isRegisterMode;
+      authError.classList.add("hidden");
+      if (isRegisterMode) {
+        registerFields.classList.remove("hidden");
+        authSubmitBtn.textContent = "Create Official Admin Account";
+        authSubtitle.textContent = "Register a Barangay / SK Official account to manage community grants.";
+        toggleAuthModeBtn.textContent = "Already have an Official Admin account? Sign In";
+      } else {
+        registerFields.classList.add("hidden");
+        authSubmitBtn.textContent = "Sign In to Admin Workspace";
+        authSubtitle.textContent = "Sign in with your Barangay Admin account to verify applicants and manage grants.";
+        toggleAuthModeBtn.textContent = "Need an Official Admin Account? Register Here";
+      }
+    });
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      authError.classList.add("hidden");
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+
+      try {
+        if (isRegisterMode) {
+          const name = document.getElementById("regName").value.trim();
+          const barangay = document.getElementById("regBarangay").value.trim();
+          const code = document.getElementById("regCode").value.trim();
+
+          if (!name || !barangay) {
+            throw new Error("Please enter your admin name and assigned barangay.");
+          }
+          if (code !== "CEBU2026") {
+            throw new Error("Invalid Official Access Code.");
+          }
+
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await set(ref(db, `users/${cred.user.uid}`), {
+            name,
+            email,
+            barangay,
+            role: "admin",
+            createdAt: Date.now()
+          });
+          showToast("Official Admin account created!");
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+      } catch (err) {
+        authError.textContent = err.message;
+        authError.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        authSection.classList.remove("hidden");
+        dashboardSection.classList.add("hidden");
+        return;
+      }
+
+      const snap = await get(ref(db, `users/${user.uid}`));
+      let profile = snap.val();
+
+      if (profile && profile.role === "student") {
+        await signOut(auth);
+        authError.textContent = "Access Denied: This account is registered as a Student. Please log in using an Official Admin account or register one below.";
+        authError.classList.remove("hidden");
+        return;
+      }
+
+      if (!profile) {
+        profile = {
+          name: user.email ? user.email.split("@")[0] : "Barangay Admin",
+          email: user.email || "",
+          barangay: "Cebu Admin",
+          role: "admin",
+          createdAt: Date.now()
+        };
+        await set(ref(db, `users/${user.uid}`), profile);
+      }
+
+      const displayName = profile.name || user.email;
+      document.getElementById("adminAvatarInitials").textContent = getInitials(displayName);
+      document.getElementById("adminInfoName").textContent = displayName;
+      document.getElementById("adminInfoBarangay").textContent = profile.barangay || "Cebu Admin";
+
+      authSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+      startRealtimeListeners();
+    });
+
+    // ==================== SIDEBAR NAVIGATION TABS ====================
+    const TAB_HEADERS = {
+      applications: {
+        title: "Student Applications",
+        subtitle: "Review system-verified student submissions, update statuses, and manage slot allocations."
+      },
+      scholarships: {
+        title: "Manage Scholarships",
+        subtitle: "Publish new community scholarships, monitor slot progress bars, and edit requirements."
+      },
+      announcements: {
+        title: "Barangay Advisories",
+        subtitle: "Broadcast urgent announcements pinned directly to the top of the student mobile app."
+      },
+      students: {
+        title: "Registered Student Profiles",
+        subtitle: "Directory of verified student accounts protected by unique School ID and identity locks."
+      }
+    };
+
+    function switchTab(target) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        const isActive = b.dataset.tab === target;
+        b.className = isActive
+          ? "tab-btn relative flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold bg-teal-700 text-white transition cursor-pointer shadow-sm"
+          : "tab-btn relative flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold text-teal-100 hover:bg-teal-800/70 transition cursor-pointer";
+      });
+
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+      document.getElementById(`tab-${target}`).classList.remove("hidden");
+
+      if (TAB_HEADERS[target]) {
+        document.getElementById("pageHeaderTitle").textContent = TAB_HEADERS[target].title;
+        document.getElementById("pageHeaderSubtitle").textContent = TAB_HEADERS[target].subtitle;
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("quickPostSchBtn").addEventListener("click", () => {
+      switchTab("scholarships");
+      document.getElementById("schTitle").focus();
+    });
+
+    document.getElementById("quickAddStudentBtn").addEventListener("click", () => {
+      openAddStudentModal();
+    });
+
+    // ==================== REAL-TIME FIREBASE LISTENERS ====================
+    let listenersStarted = false;
+    function startRealtimeListeners() {
+      if (listenersStarted) return;
+      listenersStarted = true;
+
+      onValue(ref(db, "scholarships"), (snap) => {
+        scholarshipsMap = snap.val() || {};
+        renderScholarships();
+        renderApplications();
+        updateKPIs();
+      });
+
+      onValue(ref(db, "applications"), (snap) => {
+        applicationsMap = snap.val() || {};
+        renderApplications();
+        updateKPIs();
+      });
+
+      onValue(ref(db, "announcements"), (snap) => {
+        announcementsMap = snap.val() || {};
+        renderAnnouncements();
+      });
+
+      onValue(ref(db, "users"), (snap) => {
+        usersMap = snap.val() || {};
+        renderStudents();
+        updateKPIs();
+      });
+    }
+
+    function updateKPIs() {
+      const schList = Object.values(scholarshipsMap);
+      const openCount = schList.filter((s) => s.status === "open").length;
+      let totalSlots = 0;
+      let filledSlots = 0;
+      schList.forEach((s) => {
+        totalSlots += Number(s.totalSlots || 0);
+        filledSlots += Number(s.filledSlots || 0);
+      });
+      const remainingSlots = Math.max(0, totalSlots - filledSlots);
+
+      const appList = Object.values(applicationsMap);
+      const pendingCount = appList.filter((a) => a.status === "pending").length;
+
+      const studentList = Object.values(usersMap).filter((u) => u.role === "student");
+
+      document.getElementById("kpiScholarships").textContent = openCount;
+      document.getElementById("kpiScholarshipsSub").textContent = `${schList.length} total grants posted`;
+      document.getElementById("kpiSlots").textContent = remainingSlots;
+      document.getElementById("kpiSlotsSub").textContent = `${filledSlots} of ${totalSlots} slots filled`;
+      document.getElementById("kpiApplications").textContent = appList.length;
+      document.getElementById("kpiPendingSub").textContent = `${pendingCount} pending review`;
+      document.getElementById("kpiStudents").textContent = studentList.length;
+
+      document.getElementById("navPendingBadge").textContent = pendingCount;
+      document.getElementById("navSchBadge").textContent = schList.length;
+      document.getElementById("navStuBadge").textContent = studentList.length;
+
+      const pendingDot = document.getElementById("navPendingDot");
+      if (pendingDot) {
+        pendingDot.classList.toggle("hidden", pendingCount === 0);
+      }
+    }
+
+    // ==================== RENDER & MANAGE APPLICATIONS ====================
+    const STATUS_BADGES = {
+      pending: { label: "Pending Review", cls: "bg-amber-100 text-amber-800" },
+      for_interview: { label: "For Interview", cls: "bg-blue-100 text-blue-800" },
+      approved: { label: "Approved", cls: "bg-emerald-100 text-emerald-800" },
+      needs_revision: { label: "Needs Revision", cls: "bg-red-100 text-red-800" }
+    };
+
+    function renderApplications() {
+      const tbody = document.getElementById("applicationsTableBody");
+      const query = document.getElementById("appSearchInput").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("appStatusFilter").value;
+
+      const countByStudent = {};
+      const countBySchoolId = {};
+      Object.values(applicationsMap).forEach((a) => {
+        if (a.studentId) countByStudent[a.studentId] = (countByStudent[a.studentId] || 0) + 1;
+        const sid = normalizeSchoolId(a.studentSchoolId);
+        if (sid) countBySchoolId[sid] = (countBySchoolId[sid] || 0) + 1;
+      });
+
+      const entries = Object.entries(applicationsMap)
+        .map(([id, val]) => ({ id, ...val }))
+        .filter((app) => {
+          const matchesStatus = statusFilter === "all" || app.status === statusFilter;
+          const matchesSearch =
+            !query ||
+            (app.studentName || "").toLowerCase().includes(query) ||
+            (app.studentSchoolId || "").toLowerCase().includes(query) ||
+            (app.studentUniversity || "").toLowerCase().includes(query) ||
+            (app.studentBarangay || "").toLowerCase().includes(query) ||
+            (app.scholarshipTitle || "").toLowerCase().includes(query);
+          return matchesStatus && matchesSearch;
+        })
+        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+      if (entries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">No matching applications found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = entries.map((app) => {
+        const badge = STATUS_BADGES[app.status] || STATUS_BADGES.pending;
+        const dateStr = app.timestamp ? new Date(app.timestamp).toLocaleDateString() : "";
+
+        const sch = scholarshipsMap[app.scholarshipId];
+        const scope = (sch?.barangayScope || "All").toLowerCase();
+        const stBrgy = (app.studentBarangay || "").toLowerCase();
+        const residencyOk = scope.includes("all") || (stBrgy && scope.includes(stBrgy));
+
+        const sidNorm = normalizeSchoolId(app.studentSchoolId);
+        const singleGrantOk =
+          (countByStudent[app.studentId] || 1) === 1 &&
+          (!sidNorm || (countBySchoolId[sidNorm] || 1) === 1);
+
+        return `
+          <tr class="hover:bg-slate-50/80 align-top">
+            <td class="py-3.5 px-4">
+              <div class="flex items-start gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-800 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  ${escapeHtml(getInitials(app.studentName))}
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900">${escapeHtml(app.studentName)}</div>
+                  <div class="text-xs text-slate-600 mt-0.5">
+                    ID: <strong>${escapeHtml(app.studentSchoolId || "N/A")}</strong> • ${escapeHtml(app.studentUniversity || "N/A")}
+                  </div>
+                  <div class="text-xs text-slate-500">
+                    ${escapeHtml(app.studentAge || "")} yrs (${escapeHtml(app.studentSex || "N/A")}) • DOB: ${escapeHtml(app.studentBirthdate || "N/A")} • Brgy. ${escapeHtml(app.studentBarangay)}
+                  </div>
+                  <div class="flex flex-wrap gap-1 mt-1.5">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${residencyOk ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-red-50 text-red-700 border border-red-200"}">
+                      ${residencyOk ? "✓ Residency Match" : "⚠ Barangay Mismatch"}
+                    </span>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${singleGrantOk ? "bg-teal-50 text-teal-700 border border-teal-200" : "bg-red-50 text-red-700 border border-red-200"}">
+                      ${singleGrantOk ? "✓ 1-Grant Policy OK" : "⚠ Duplicate Record"}
+                    </span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">Submitted: ${dateStr}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-slate-800">${escapeHtml(app.scholarshipTitle)}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="inline-block px-2.5 py-1 rounded-full text-xs font-bold ${badge.cls}">
+                ${badge.label}
+              </span>
+              <select data-app-id="${app.id}" class="app-status-select mt-2 block w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-medium">
+                <option value="pending" ${app.status === "pending" ? "selected" : ""}>Pending Review</option>
+                <option value="for_interview" ${app.status === "for_interview" ? "selected" : ""}>For Interview</option>
+                <option value="approved" ${app.status === "approved" ? "selected" : ""}>Approved</option>
+                <option value="needs_revision" ${app.status === "needs_revision" ? "selected" : ""}>Needs Revision</option>
+              </select>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex gap-1.5">
+                <input id="remark-${app.id}" type="text" value="${escapeHtml(app.remarks || "")}"
+                  placeholder="Enter note for student..."
+                  class="w-full min-w-[180px] px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs" />
+                <button data-app-id="${app.id}" class="save-remark-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold cursor-pointer">
+                  Save
+                </button>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-right">
+              <button data-app-id="${app.id}" class="delete-app-btn px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".app-status-select").forEach((sel) => {
+        sel.addEventListener("change", async (e) => {
+          const appId = e.target.dataset.appId;
+          const newStatus = e.target.value;
+          const appObj = applicationsMap[appId];
+          if (!appObj) return;
+
+          if (newStatus === "approved") {
+            const targetSid = normalizeSchoolId(appObj.studentSchoolId);
+            const otherApproved = Object.entries(applicationsMap).find(
+              ([otherId, otherApp]) =>
+                otherId !== appId &&
+                otherApp.status === "approved" &&
+                (otherApp.studentId === appObj.studentId ||
+                  (targetSid && normalizeSchoolId(otherApp.studentSchoolId) === targetSid))
+            );
+            if (otherApproved) {
+              alert(
+                `Double-Scholarship Restriction: ${appObj.studentName} (School ID ${appObj.studentSchoolId}) is already approved for "${otherApproved[1].scholarshipTitle}".`
+              );
+              e.target.value = appObj.status;
+              return;
+            }
+          }
+
+          const oldStatus = appObj.status;
+          const defaultRemarks = {
+            pending: "Waiting for Barangay/SK verification.",
+            for_interview: "Qualified! Please report to the Barangay Hall for your interview.",
+            approved: "Congratulations! Your scholarship application has been approved.",
+            needs_revision: "Please check your requirements and submit missing documents at the Barangay Hall."
+          };
+
+          const currentRemarkInput = document.getElementById(`remark-${appId}`).value.trim();
+          const updatedRemark = currentRemarkInput || defaultRemarks[newStatus];
+
+          await update(ref(db, `applications/${appId}`), {
+            status: newStatus,
+            remarks: updatedRemark
+          });
+
+          const sidKey = normalizeSchoolId(appObj.studentSchoolId);
+          const idKey = buildIdentityKey(appObj.studentLastName, appObj.studentFirstName, appObj.studentBirthdate);
+
+          if (appObj.studentId) {
+            await update(ref(db, `studentApplications/${appObj.studentId}`), { status: newStatus });
+          }
+          if (sidKey) {
+            await update(ref(db, `appliedBySchoolId/${sidKey}`), { status: newStatus });
+          }
+          if (appObj.studentLastName && appObj.studentFirstName && appObj.studentBirthdate) {
+            await update(ref(db, `appliedByIdentity/${idKey}`), { status: newStatus });
+          }
+
+          const sch = scholarshipsMap[appObj.scholarshipId];
+          if (sch) {
+            let filled = Number(sch.filledSlots || 0);
+            const total = Number(sch.totalSlots || 0);
+
+            if (oldStatus !== "approved" && newStatus === "approved") {
+              filled = Math.min(total, filled + 1);
+              await update(ref(db, `scholarships/${appObj.scholarshipId}`), { filledSlots: filled });
+            } else if (oldStatus === "approved" && newStatus !== "approved") {
+              filled = Math.max(0, filled - 1);
+              await update(ref(db, `scholarships/${appObj.scholarshipId}`), { filledSlots: filled });
+            }
+          }
+
+          showToast(`Application updated to "${STATUS_BADGES[newStatus].label}"`);
+        });
+      });
+
+      document.querySelectorAll(".save-remark-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const appId = btn.dataset.appId;
+          const remarkVal = document.getElementById(`remark-${appId}`).value.trim();
+          await update(ref(db, `applications/${appId}`), { remarks: remarkVal });
+          showToast("Remarks synced to student's app!");
+        });
+      });
+
+      document.querySelectorAll(".delete-app-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const appId = btn.dataset.appId;
+          const appObj = applicationsMap[appId];
+          if (!confirm("Remove this application record and unlock the student's 1-scholarship limit?")) return;
+
+          await remove(ref(db, `applications/${appId}`));
+          if (appObj?.studentId) await remove(ref(db, `studentApplications/${appObj.studentId}`));
+          const sidKey = normalizeSchoolId(appObj?.studentSchoolId);
+          if (sidKey) await remove(ref(db, `appliedBySchoolId/${sidKey}`));
+          if (appObj?.studentLastName && appObj?.studentFirstName && appObj?.studentBirthdate) {
+            const idKey = buildIdentityKey(appObj.studentLastName, appObj.studentFirstName, appObj.studentBirthdate);
+            await remove(ref(db, `appliedByIdentity/${idKey}`));
+          }
+          showToast("Application deleted and student locks cleared.");
+        });
+      });
+    }
+
+    document.getElementById("appSearchInput").addEventListener("input", renderApplications);
+    document.getElementById("appStatusFilter").addEventListener("change", renderApplications);
+
+    // ==================== ADD NEW SCHOLARSHIP ====================
+    const scholarshipForm = document.getElementById("scholarshipForm");
+
+    scholarshipForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const reqLines = document.getElementById("schRequirements").value
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const payload = {
+        title: document.getElementById("schTitle").value.trim(),
+        provider: document.getElementById("schProvider").value.trim(),
+        barangayScope: document.getElementById("schScope").value.trim(),
+        totalSlots: Number(document.getElementById("schSlots").value || 0),
+        filledSlots: 0,
+        minGwa: Number(document.getElementById("schMinGwa").value || 0),
+        deadline: document.getElementById("schDeadline").value,
+        status: document.getElementById("schStatus").value,
+        description: document.getElementById("schDescription").value.trim(),
+        requirements: reqLines.length > 0 ? reqLines : ["Barangay Certificate of Residency", "Valid School ID"]
+      };
+
+      const newRef = push(ref(db, "scholarships"));
+      await set(newRef, payload);
+
+      scholarshipForm.reset();
+      document.getElementById("schMinGwa").value = "85";
+      showToast("New scholarship published to mobile app!");
+    });
+
+    // ==================== IN-PLACE EDIT SCHOLARSHIP MODAL ====================
+    const editModal = document.getElementById("editScholarshipModal");
+    const editScholarshipForm = document.getElementById("editScholarshipForm");
+    const editSchError = document.getElementById("editSchError");
+    const saveEditSchBtn = document.getElementById("saveEditSchBtn");
+
+    function openEditScholarshipModal(id) {
+      const s = scholarshipsMap[id];
+      if (!s) return;
+
+      editSchError.classList.add("hidden");
+      saveEditSchBtn.disabled = false;
+      saveEditSchBtn.textContent = "Save Changes";
+
+      document.getElementById("modalEditSchId").value = id;
+      document.getElementById("modalSchTitle").value = s.title || "";
+      document.getElementById("modalSchProvider").value = s.provider || "";
+      document.getElementById("modalSchScope").value = s.barangayScope || "";
+      document.getElementById("modalSchSlots").value = s.totalSlots ?? 1;
+      document.getElementById("modalSchFilledSlots").value = s.filledSlots ?? 0;
+      document.getElementById("modalSchMinGwa").value = s.minGwa ?? 0;
+      document.getElementById("modalSchDeadline").value = /^\d{4}-\d{2}-\d{2}$/.test(s.deadline || "") ? s.deadline : "";
+      document.getElementById("modalSchStatus").value = s.status || "open";
+      document.getElementById("modalSchDescription").value = s.description || "";
+      document.getElementById("modalSchRequirements").value = (s.requirements || []).join("\n");
+
+      editModal.classList.remove("hidden");
+      editModal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeEditScholarshipModal() {
+      editModal.classList.add("hidden");
+      editModal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    document.getElementById("closeEditModalXBtn").addEventListener("click", closeEditScholarshipModal);
+    document.getElementById("cancelEditModalBtn").addEventListener("click", closeEditScholarshipModal);
+
+    editModal.addEventListener("click", (e) => {
+      if (e.target === editModal) closeEditScholarshipModal();
+    });
+
+    editScholarshipForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      editSchError.classList.add("hidden");
+
+      const id = document.getElementById("modalEditSchId").value;
+      const title = document.getElementById("modalSchTitle").value.trim();
+      const provider = document.getElementById("modalSchProvider").value.trim();
+      const barangayScope = document.getElementById("modalSchScope").value.trim();
+
+      if (!id || !title || !provider || !barangayScope) {
+        editSchError.textContent = "Please fill in Title, Provider, and Barangay Scope.";
+        editSchError.classList.remove("hidden");
+        return;
+      }
+
+      const reqLines = document.getElementById("modalSchRequirements").value
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const totalSlots = Math.max(1, Number(document.getElementById("modalSchSlots").value || 1));
+      const filledSlots = Math.min(
+        totalSlots,
+        Math.max(0, Number(document.getElementById("modalSchFilledSlots").value || 0))
+      );
+
+      saveEditSchBtn.disabled = true;
+      saveEditSchBtn.textContent = "Saving...";
+
+      try {
+        await update(ref(db, `scholarships/${id}`), {
+          title,
+          provider,
+          barangayScope,
+          totalSlots,
+          filledSlots,
+          minGwa: Number(document.getElementById("modalSchMinGwa").value || 0),
+          deadline: document.getElementById("modalSchDeadline").value || "TBA",
+          status: document.getElementById("modalSchStatus").value,
+          description: document.getElementById("modalSchDescription").value.trim(),
+          requirements: reqLines.length > 0 ? reqLines : ["Barangay Certificate of Residency", "Valid School ID"]
+        });
+
+        closeEditScholarshipModal();
+        showToast("Scholarship updated live!");
+      } catch (err) {
+        editSchError.textContent = `Save failed: ${err.message}`;
+        editSchError.classList.remove("hidden");
+      } finally {
+        saveEditSchBtn.disabled = false;
+        saveEditSchBtn.textContent = "Save Changes";
+      }
+    });
+
+    // ==================== RENDER SCHOLARSHIPS LIST ====================
+    function renderScholarships() {
+      const grid = document.getElementById("scholarshipsGrid");
+      const entries = Object.entries(scholarshipsMap).map(([id, val]) => ({ id, ...val }));
+      document.getElementById("schCountBadge").textContent = `${entries.length} program(s)`;
+
+      if (entries.length === 0) {
+        grid.innerHTML = `<div class="bg-white p-10 rounded-2xl border border-slate-200 text-center text-slate-400 text-sm">No scholarships posted yet. Use the form on the left to add one.</div>`;
+        return;
+      }
+
+      grid.innerHTML = entries.map((sch) => {
+        const total = Number(sch.totalSlots || 0);
+        const filled = Number(sch.filledSlots || 0);
+        const remaining = Math.max(0, total - filled);
+        const pct = total > 0 ? Math.min(100, Math.round((filled / total) * 100)) : 0;
+        const urgency = getDeadlineUrgency(sch.deadline);
+        const isOpen = sch.status === "open" && remaining > 0 && !urgency.expired;
+
+        return `
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3 shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isOpen ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"}">
+                    ${isOpen ? "OPEN" : sch.status === "closed" ? "CLOSED" : urgency.expired ? "ENDED" : "SLOTS FULL"}
+                  </span>
+                  <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded-full">
+                    Scope: ${escapeHtml(sch.barangayScope)}
+                  </span>
+                  ${urgency.urgent && isOpen ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Closing Soon</span>` : ""}
+                </div>
+                <h3 class="text-base font-extrabold text-slate-900 mt-1.5">${escapeHtml(sch.title)}</h3>
+                <p class="text-xs text-slate-500">${escapeHtml(sch.provider)} • Min. GWA: <strong>${sch.minGwa || "Any"}</strong> • Deadline: <strong>${escapeHtml(sch.deadline || "TBA")}</strong></p>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button data-id="${sch.id}" class="toggle-sch-btn px-2.5 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-xs font-semibold cursor-pointer">
+                  ${sch.status === "open" ? "Close" : "Reopen"}
+                </button>
+                <button data-id="${sch.id}" class="edit-sch-btn px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold cursor-pointer">
+                  Edit
+                </button>
+                <button data-id="${sch.id}" class="delete-sch-btn px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer">
+                  Delete
+                </button>
+              </div>
+            </div>
+
+            ${sch.description ? `<p class="text-xs text-slate-600">${escapeHtml(sch.description)}</p>` : ""}
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-600">Slots Filled: ${filled} / ${total} (${pct}%)</span>
+                <span class="text-teal-700">${remaining} remaining</span>
+              </div>
+              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-teal-600 rounded-full transition-all" style="width: ${pct}%"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${(sch.requirements || []).map((r) => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">✓ ${escapeHtml(r)}</span>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".toggle-sch-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.id;
+          const next = scholarshipsMap[id]?.status === "open" ? "closed" : "open";
+          await update(ref(db, `scholarships/${id}`), { status: next });
+          showToast(`Scholarship marked as ${next.toUpperCase()}`);
+        });
+      });
+
+      document.querySelectorAll(".edit-sch-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openEditScholarshipModal(btn.dataset.id));
+      });
+
+      document.querySelectorAll(".delete-sch-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.id;
+          if (!confirm("Delete this scholarship? It will disappear from the mobile app immediately.")) return;
+          await remove(ref(db, `scholarships/${id}`));
+          showToast("Scholarship deleted.");
+        });
+      });
+    }
+
+    // ==================== ANNOUNCEMENTS ====================
+    document.getElementById("announcementForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = document.getElementById("annMessage").value.trim();
+      if (!message) return;
+
+      const newRef = push(ref(db, "announcements"));
+      await set(newRef, { message, active: true, createdAt: Date.now() });
+      document.getElementById("annMessage").value = "";
+      showToast("Advisory banner live on mobile app!");
+    });
+
+    function renderAnnouncements() {
+      const container = document.getElementById("announcementsList");
+      const entries = Object.entries(announcementsMap).map(([id, val]) => ({ id, ...val }));
+
+      if (entries.length === 0) {
+        container.innerHTML = `<div class="bg-white p-10 rounded-2xl border border-slate-200 text-center text-slate-400 text-sm">No announcements posted yet.</div>`;
+        return;
+      }
+
+      container.innerHTML = entries.map((ann) => `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-start gap-3">
+            <span class="mt-1 px-2 py-0.5 rounded text-[10px] font-bold ${ann.active ? "bg-amber-100 text-amber-800" : "bg-slate-100 text-slate-500"}">
+              ${ann.active ? "ACTIVE BANNER" : "HIDDEN"}
+            </span>
+            <p class="text-sm text-slate-800">${escapeHtml(ann.message)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button data-id="${ann.id}" class="toggle-ann-btn px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold cursor-pointer">
+              ${ann.active ? "Hide" : "Activate"}
+            </button>
+            <button data-id="${ann.id}" class="del-ann-btn px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 text-xs font-semibold cursor-pointer">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".toggle-ann-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.id;
+          await update(ref(db, `announcements/${id}`), { active: !announcementsMap[id]?.active });
+          showToast("Advisory visibility updated.");
+        });
+      });
+
+      document.querySelectorAll(".del-ann-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await remove(ref(db, `announcements/${btn.dataset.id}`));
+          showToast("Advisory removed.");
+        });
+      });
+    }
+
+    // ==================== MULTI-STEP REGISTER, EDIT & RENDER STUDENTS ====================
+    const addStudentModal = document.getElementById("addStudentModal");
+    const addStudentForm = document.getElementById("addStudentForm");
+    const addStudentError = document.getElementById("addStudentError");
+    const submitAddStudentBtn = document.getElementById("submitAddStudentBtn");
+
+    const editStudentModal = document.getElementById("editStudentModal");
+    const editStudentForm = document.getElementById("editStudentForm");
+
+    function setAddStudentPage(pageNum) {
+      addStudentError.classList.add("hidden");
+      const titles = {
+        1: "Personal Information",
+        2: "School & Barangay Details",
+        3: "Account Credentials"
+      };
+      document.getElementById("addStudentStepSubtitle").textContent = titles[pageNum];
+
+      [1, 2, 3].forEach((idx) => {
+        document.getElementById(`addStudentPage${idx}`).classList.toggle("hidden", idx !== pageNum);
+        document.getElementById(`stuProg${idx}`).className =
+          idx <= pageNum ? "h-1.5 rounded-full bg-teal-700 transition-all" : "h-1.5 rounded-full bg-slate-200 transition-all";
+      });
+    }
+
+    document.getElementById("newStudentBirthdate").addEventListener("change", (e) => {
+      const computed = calculateAgeFromBirthdate(e.target.value);
+      if (computed !== null) document.getElementById("newStudentAge").value = computed;
+    });
+
+    document.getElementById("stuNextToPage2Btn").addEventListener("click", () => {
+      addStudentError.classList.add("hidden");
+      const lastName = document.getElementById("newStudentLastName").value.trim();
+      const firstName = document.getElementById("newStudentFirstName").value.trim();
+      const birthdate = document.getElementById("newStudentBirthdate").value;
+      const age = Number(document.getElementById("newStudentAge").value);
+      const sex = document.getElementById("newStudentSex").value;
+
+      if (!lastName || !firstName) {
+        addStudentError.textContent = "Please enter both Last Name and First Name.";
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+      const computedAge = calculateAgeFromBirthdate(birthdate);
+      if (computedAge === null) {
+        addStudentError.textContent = "Please select a valid Birthdate.";
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+      if (!age || age < 14 || age > 70 || Math.abs(age - computedAge) > 1) {
+        addStudentError.textContent = `Entered age (${age || "empty"}) does not match birthdate (${birthdate}).`;
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+      if (!sex) {
+        addStudentError.textContent = "Please select Gender from the dropdown.";
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+      setAddStudentPage(2);
+    });
+
+    document.getElementById("stuBackToPage1Btn").addEventListener("click", () => setAddStudentPage(1));
+
+    document.getElementById("stuNextToPage3Btn").addEventListener("click", () => {
+      addStudentError.classList.add("hidden");
+      const schoolId = document.getElementById("newStudentSchoolId").value.trim();
+      const university = document.getElementById("newStudentUniversity").value.trim();
+      const barangay = document.getElementById("newStudentBarangay").value.trim();
+
+      if (normalizeSchoolId(schoolId).length < 4) {
+        addStudentError.textContent = "Please enter a valid School ID number.";
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+      if (university.length < 2) {
+        addStudentError.textContent = "Please enter the University Attended.";
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+      if (barangay.length < 2) {
+        addStudentError.textContent = "Please enter the student's Barangay.";
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+      setAddStudentPage(3);
+    });
+
+    document.getElementById("stuBackToPage2Btn").addEventListener("click", () => setAddStudentPage(2));
+
+    function openAddStudentModal() {
+      addStudentForm.reset();
+      setAddStudentPage(1);
+      addStudentModal.classList.remove("hidden");
+      addStudentModal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeAddStudentModal() {
+      addStudentModal.classList.add("hidden");
+      addStudentModal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    function openEditStudentModal(uid) {
+      const st = usersMap[uid];
+      if (!st) return;
+
+      document.getElementById("editStudentUid").value = uid;
+      document.getElementById("editStudentLastName").value = st.lastName || "";
+      document.getElementById("editStudentFirstName").value = st.firstName || "";
+      document.getElementById("editStudentMI").value = st.middleInitial || "";
+      document.getElementById("editStudentBirthdate").value = st.birthdate || "";
+      document.getElementById("editStudentAge").value = st.age || "";
+      document.getElementById("editStudentSex").value = st.sex || "Male";
+      document.getElementById("editStudentSchoolId").value = st.schoolId || "";
+      document.getElementById("editStudentBarangay").value = st.barangay || "";
+      document.getElementById("editStudentUniversity").value = st.university || "";
+      document.getElementById("editStudentEmail").value = st.email || "";
+
+      editStudentModal.classList.remove("hidden");
+      editStudentModal.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    }
+
+    function closeEditStudentModal() {
+      editStudentModal.classList.add("hidden");
+      editStudentModal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    document.getElementById("openAddStudentModalBtn").addEventListener("click", openAddStudentModal);
+    document.getElementById("closeAddStudentModalXBtn").addEventListener("click", closeAddStudentModal);
+    document.getElementById("cancelAddStudentModalBtn").addEventListener("click", closeAddStudentModal);
+
+    document.getElementById("closeEditStudentModalXBtn").addEventListener("click", closeEditStudentModal);
+    document.getElementById("cancelEditStudentModalBtn").addEventListener("click", closeEditStudentModal);
+
+    addStudentModal.addEventListener("click", (e) => {
+      if (e.target === addStudentModal) closeAddStudentModal();
+    });
+
+    editStudentModal.addEventListener("click", (e) => {
+      if (e.target === editStudentModal) closeEditStudentModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!editModal.classList.contains("hidden")) closeEditScholarshipModal();
+        if (!addStudentModal.classList.contains("hidden")) closeAddStudentModal();
+        if (!editStudentModal.classList.contains("hidden")) closeEditStudentModal();
+      }
+    });
+
+    addStudentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      addStudentError.classList.add("hidden");
+
+      const lastName = document.getElementById("newStudentLastName").value.trim();
+      const firstName = document.getElementById("newStudentFirstName").value.trim();
+      const middleInitial = document.getElementById("newStudentMI").value.trim().replace(/\.+$/, "").toUpperCase();
+      const birthdate = document.getElementById("newStudentBirthdate").value;
+      const age = Number(document.getElementById("newStudentAge").value);
+      const sex = document.getElementById("newStudentSex").value;
+      const schoolId = document.getElementById("newStudentSchoolId").value.trim().toUpperCase();
+      const barangay = document.getElementById("newStudentBarangay").value.trim();
+      const university = document.getElementById("newStudentUniversity").value.trim();
+      const email = document.getElementById("newStudentEmail").value.trim().toLowerCase();
+      const password = document.getElementById("newStudentPassword").value;
+      const confirmPassword = document.getElementById("newStudentConfirmPassword").value;
+
+      if (!email || !email.includes("@")) {
+        addStudentError.textContent = "Please enter a valid Email Address.";
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+
+      if (!password || password.length < 6) {
+        addStudentError.textContent = "Password must be at least 6 characters.";
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        addStudentError.textContent = "Password and Confirm Password do not match.";
+        addStudentError.classList.remove("hidden");
+        return;
+      }
+
+      const sidKey = normalizeSchoolId(schoolId);
+      const idKey = buildIdentityKey(lastName, firstName, birthdate);
+
+      submitAddStudentBtn.disabled = true;
+      submitAddStudentBtn.textContent = "Verifying & Saving...";
+
+      try {
+        const cred = await createUserWithEmailAndPassword(secondaryAuth, email, password);
+
+        const [existingSidUser, existingIdUser, existingSidApp, existingIdApp] = await Promise.all([
+          get(ref(secondaryDb, `registryBySchoolId/${sidKey}`)),
+          get(ref(secondaryDb, `registryByIdentity/${idKey}`)),
+          get(ref(secondaryDb, `appliedBySchoolId/${sidKey}`)),
+          get(ref(secondaryDb, `appliedByIdentity/${idKey}`))
+        ]);
+
+        if (existingSidUser.exists() || existingIdUser.exists() || existingSidApp.exists() || existingIdApp.exists()) {
+          await deleteUser(cred.user);
+          if (existingSidApp.exists() || existingIdApp.exists()) {
+            const priorApp = (existingSidApp.val() || existingIdApp.val());
+            throw new Error(`Duplicate Blocked: This student already applied for "${priorApp.scholarshipTitle}".`);
+          } else {
+            const priorAcc = (existingSidUser.val() || existingIdUser.val());
+            throw new Error(`Duplicate Blocked: School ID "${priorAcc.schoolId}" or personal identity is already registered under ${priorAcc.email}.`);
+          }
+        }
+
+        const fullName = formatFullName(firstName, middleInitial, lastName);
+        const now = Date.now();
+
+        await Promise.all([
+          set(ref(secondaryDb, `users/${cred.user.uid}`), {
+            lastName,
+            firstName,
+            middleInitial,
+            name: fullName,
+            age,
+            sex,
+            birthdate,
+            schoolId,
+            university,
+            barangay,
+            email,
+            role: "student",
+            createdAt: now
+          }),
+          set(ref(secondaryDb, `registryBySchoolId/${sidKey}`), {
+            uid: cred.user.uid,
+            fullName,
+            schoolId,
+            university,
+            email,
+            createdAt: now
+          }),
+          set(ref(secondaryDb, `registryByIdentity/${idKey}`), {
+            uid: cred.user.uid,
+            fullName,
+            schoolId,
+            birthdate,
+            email,
+            createdAt: now
+          })
+        ]);
+
+        await signOut(secondaryAuth);
+        closeAddStudentModal();
+        showToast(`Student "${fullName}" (ID: ${schoolId}) verified & registered!`);
+      } catch (err) {
+        addStudentError.textContent = err.message;
+        addStudentError.classList.remove("hidden");
+      } finally {
+        submitAddStudentBtn.disabled = false;
+        submitAddStudentBtn.textContent = "Create Student Account";
+      }
+    });
+
+    editStudentForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const uid = document.getElementById("editStudentUid").value;
+      const oldStudent = usersMap[uid];
+      if (!uid || !oldStudent) return;
+
+      const lastName = document.getElementById("editStudentLastName").value.trim();
+      const firstName = document.getElementById("editStudentFirstName").value.trim();
+      const middleInitial = document.getElementById("editStudentMI").value.trim().replace(/\.+$/, "").toUpperCase();
+      const birthdate = document.getElementById("editStudentBirthdate").value;
+      const age = Number(document.getElementById("editStudentAge").value);
+      const sex = document.getElementById("editStudentSex").value;
+      const schoolId = document.getElementById("editStudentSchoolId").value.trim().toUpperCase();
+      const barangay = document.getElementById("editStudentBarangay").value.trim();
+      const university = document.getElementById("editStudentUniversity").value.trim();
+      const fullName = formatFullName(firstName, middleInitial, lastName);
+
+      const oldSidKey = normalizeSchoolId(oldStudent.schoolId);
+      const newSidKey = normalizeSchoolId(schoolId);
+      if (oldSidKey && oldSidKey !== newSidKey) {
+        await remove(ref(db, `registryBySchoolId/${oldSidKey}`));
+      }
+      if (newSidKey) {
+        await set(ref(db, `registryBySchoolId/${newSidKey}`), {
+          uid,
+          fullName,
+          schoolId,
+          university,
+          email: oldStudent.email || "",
+          createdAt: oldStudent.createdAt || Date.now()
+        });
+      }
+
+      const oldIdKey = buildIdentityKey(oldStudent.lastName, oldStudent.firstName, oldStudent.birthdate);
+      const newIdKey = buildIdentityKey(lastName, firstName, birthdate);
+      if (oldStudent.lastName && oldIdKey !== newIdKey) {
+        await remove(ref(db, `registryByIdentity/${oldIdKey}`));
+      }
+      if (lastName && firstName && birthdate) {
+        await set(ref(db, `registryByIdentity/${newIdKey}`), {
+          uid,
+          fullName,
+          schoolId,
+          birthdate,
+          email: oldStudent.email || "",
+          createdAt: oldStudent.createdAt || Date.now()
+        });
+      }
+
+      await update(ref(db, `users/${uid}`), {
+        lastName,
+        firstName,
+        middleInitial,
+        name: fullName,
+        age,
+        sex,
+        birthdate,
+        schoolId,
+        barangay,
+        university
+      });
+
+      closeEditStudentModal();
+      showToast("Student profile & registry updated!");
+    });
+
+    function renderStudents() {
+      const tbody = document.getElementById("studentsTableBody");
+      const query = document.getElementById("studentSearchInput").value.trim().toLowerCase();
+
+      const students = Object.entries(usersMap)
+        .map(([uid, val]) => ({ uid, ...val }))
+        .filter((u) => {
+          if (u.role !== "student") return false;
+          if (!query) return true;
+          return (
+            (u.name || "").toLowerCase().includes(query) ||
+            (u.schoolId || "").toLowerCase().includes(query) ||
+            (u.university || "").toLowerCase().includes(query) ||
+            (u.barangay || "").toLowerCase().includes(query) ||
+            (u.email || "").toLowerCase().includes(query)
+          );
+        })
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (students.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-400">No students found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = students.map((st) => `
+        <tr class="hover:bg-slate-50/80 align-top">
+          <td class="py-3 px-4">
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                ${escapeHtml(getInitials(st.name))}
+              </div>
+              <div>
+                <div class="font-bold text-slate-900">${escapeHtml(st.name)}</div>
+                <div class="text-[11px] text-slate-400">
+                  Last: ${escapeHtml(st.lastName || "-")} • First: ${escapeHtml(st.firstName || "-")} • M.I.: ${escapeHtml(st.middleInitial || "N/A")}
+                </div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="font-semibold text-teal-800">${escapeHtml(st.schoolId || "N/A")}</div>
+            <div class="text-xs text-slate-600">${escapeHtml(st.university || "N/A")}</div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="text-xs font-medium text-slate-800">${escapeHtml(st.age || "-")} yrs • ${escapeHtml(st.sex || "-")}</div>
+            <div class="text-xs text-slate-500">DOB: ${escapeHtml(st.birthdate || "N/A")}</div>
+          </td>
+          <td class="py-3 px-4">
+            <div class="text-xs font-semibold text-slate-800">Brgy. ${escapeHtml(st.barangay || "N/A")}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(st.email)}</div>
+          </td>
+          <td class="py-3 px-4 text-right space-x-1.5">
+            <button data-uid="${st.uid}" class="edit-student-btn px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-semibold cursor-pointer">
+              Edit
+            </button>
+            <button data-uid="${st.uid}" class="delete-student-btn px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold cursor-pointer">
+              Delete
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".edit-student-btn").forEach((btn) => {
+        btn.addEventListener("click", () => openEditStudentModal(btn.dataset.uid));
+      });
+
+      document.querySelectorAll(".delete-student-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const uid = btn.dataset.uid;
+          const st = usersMap[uid];
+          if (!confirm("Remove this student profile and clear their School ID / Identity lock?")) return;
+
+          await remove(ref(db, `users/${uid}`));
+          const sidKey = normalizeSchoolId(st?.schoolId);
+          if (sidKey) await remove(ref(db, `registryBySchoolId/${sidKey}`));
+          if (st?.lastName && st?.firstName && st?.birthdate) {
+            const idKey = buildIdentityKey(st.lastName, st.firstName, st.birthdate);
+            await remove(ref(db, `registryByIdentity/${idKey}`));
+          }
+          showToast("Student profile and registry locks removed.");
+        });
+      });
+    }
+
+    document.getElementById("studentSearchInput").addEventListener("input", renderStudents);
+  </script>
+</body>
+</html>
