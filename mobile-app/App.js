@@ -75,6 +75,128 @@ function pad2(n) {
   return String(n).padStart(2, '0');
 }
 
+/* ---------------- FORMAL SYSTEM ERROR CLASSIFIERS ---------------- */
+function getSignUpErrorAlert(err, emailStr) {
+  const raw = String(err?.message || '');
+  const lower = raw.toLowerCase();
+
+  if (lower.includes('already registered') || lower.includes('email_exists')) {
+    return {
+      title: 'Email Address Already Registered',
+      message: `The email address "${emailStr}" is already linked to an existing student account in the Cebu Barangay Scholarship Registry. Please return to the Sign-In screen to access your account, or register using a different email address.`,
+    };
+  }
+
+  if (lower.includes('valid email') || lower.includes('invalid_email')) {
+    return {
+      title: 'Invalid Email Format',
+      message: `The email address "${emailStr}" is not formatted properly. Please check for typographical errors and enter a valid email address.`,
+    };
+  }
+
+  if (lower.includes('6 characters') || lower.includes('weak_password')) {
+    return {
+      title: 'Password Security Requirement',
+      message:
+        'For your account protection, please choose a password containing at least 6 characters.',
+    };
+  }
+
+  if (lower.includes('too many') || lower.includes('too_many_attempts')) {
+    return {
+      title: 'Temporary Registration Pause',
+      message:
+        'Registration requests from this device have been temporarily paused due to repeated attempts. Please wait a few minutes before trying again.',
+    };
+  }
+
+  if (
+    lower.includes('network') ||
+    lower.includes('failed to fetch') ||
+    lower.includes('timeout')
+  ) {
+    return {
+      title: 'Network Connection Error',
+      message:
+        'Unable to connect to the Cebu Barangay Scholarship Registry servers. Please verify your mobile data or Wi-Fi connection and try again.',
+    };
+  }
+
+  return {
+    title: 'Account Registration Notice',
+    message: `We could not complete your student account registration at this time (${raw || 'Unexpected service interruption'}). Please try again shortly.`,
+  };
+}
+
+function getSignInErrorAlert(err, emailStr) {
+  const raw = String(err?.message || '');
+  const lower = raw.toLowerCase();
+
+  if (lower.includes('no account found') || lower.includes('email_not_found')) {
+    return {
+      title: 'Student Account Not Found',
+      message: `No student account is registered under "${emailStr}" in the Cebu Barangay Scholarship Registry. Please check your email spelling or tap "New Student Applicant? Register Here" below.`,
+    };
+  }
+
+  if (
+    lower.includes('incorrect password') ||
+    lower.includes('invalid email or password') ||
+    lower.includes('invalid_password') ||
+    lower.includes('invalid_login_credentials')
+  ) {
+    return {
+      title: 'Authentication Failed',
+      message:
+        'The email address or password you entered does not match our official student registry records. Please verify your credentials and try again.',
+    };
+  }
+
+  if (lower.includes('valid email') || lower.includes('invalid_email')) {
+    return {
+      title: 'Invalid Email Format',
+      message: `The email address "${emailStr}" is not properly formatted. Please enter a valid email address.`,
+    };
+  }
+
+  if (lower.includes('too many') || lower.includes('too_many_attempts')) {
+    return {
+      title: 'Temporary Sign-In Restriction',
+      message:
+        'Access to this account has been temporarily paused due to multiple unsuccessful sign-in attempts. Please wait a few minutes before trying again.',
+    };
+  }
+
+  if (
+    lower.includes('network') ||
+    lower.includes('failed to fetch') ||
+    lower.includes('timeout')
+  ) {
+    return {
+      title: 'Network Connection Error',
+      message:
+        'Unable to reach the Cebu Barangay Scholarship Registry. Please check your internet connection and try again.',
+    };
+  }
+
+  return {
+    title: 'Portal Sign-In Notice',
+    message: `Unable to sign in to your student account (${raw || 'Verification error'}). Please verify your credentials and try again.`,
+  };
+}
+
+function getVerificationErrorTitle(checkKey) {
+  const titles = {
+    single_grant: 'One-Scholarship Fair Policy Restriction',
+    personal: 'Incomplete Personal Registry Details',
+    academic: 'School ID & University Verification Required',
+    residency: 'Barangay Residency Ineligible',
+    requirements: 'Incomplete Document Checklist',
+    availability: 'Scholarship Grant Unavailable',
+  };
+  return titles[checkKey] || 'Eligibility Verification Failed';
+}
+
 /* ---------------- KEYBOARD HEIGHT HOOK ---------------- */
 function useKeyboardHeight() {
   const [keyboardHeight, setKeyboardHeight] = useState(0);
@@ -200,7 +322,7 @@ function BirthdateCalendarModal({ visible, value, onSelect, onClose }) {
 
   const [viewYear, setViewYear] = useState(2005);
   const [viewMonth, setViewMonth] = useState(0);
-  const [pickerMode, setPickerMode] = useState('calendar'); // 'calendar' | 'month' | 'year'
+  const [pickerMode, setPickerMode] = useState('calendar');
 
   useEffect(() => {
     if (!visible) return;
@@ -285,13 +407,11 @@ function BirthdateCalendarModal({ visible, value, onSelect, onClose }) {
           style={styles.calendarCard}
           onPress={() => {}}
         >
-          {/* Top Civic Banner */}
           <View style={styles.calendarHeader}>
             <Text style={styles.calendarHeaderTitle}>Select Birthdate</Text>
             <Text style={styles.calendarHeaderSub}>{formattedHeaderValue}</Text>
           </View>
 
-          {/* Month & Year Navigation Bar */}
           <View style={styles.calendarNavRow}>
             <TouchableOpacity
               style={styles.calendarArrowBtn}
@@ -366,7 +486,6 @@ function BirthdateCalendarModal({ visible, value, onSelect, onClose }) {
             </TouchableOpacity>
           </View>
 
-          {/* View 1: Month Grid */}
           {pickerMode === 'month' && (
             <View style={styles.calendarSubGrid}>
               {MONTH_SHORT.map((mLabel, idx) => {
@@ -397,7 +516,6 @@ function BirthdateCalendarModal({ visible, value, onSelect, onClose }) {
             </View>
           )}
 
-          {/* View 2: Scrollable Birth Year Grid */}
           {pickerMode === 'year' && (
             <ScrollView
               style={styles.calendarYearScroll}
@@ -432,7 +550,6 @@ function BirthdateCalendarModal({ visible, value, onSelect, onClose }) {
             </ScrollView>
           )}
 
-          {/* View 3: Standard 7-Column Calendar Days */}
           {pickerMode === 'calendar' && (
             <View>
               <View style={styles.calendarWeekRow}>
@@ -481,7 +598,6 @@ function BirthdateCalendarModal({ visible, value, onSelect, onClose }) {
             </View>
           )}
 
-          {/* Footer Action */}
           <View style={styles.calendarFooterRow}>
             <TouchableOpacity
               style={styles.calendarCancelBtn}
@@ -640,7 +756,12 @@ export default function App() {
   const runSystemVerification = useCallback(
     (scholarship) => {
       if (!scholarship) {
-        return { passed: false, checks: [], firstError: 'No scholarship selected.' };
+        return {
+          passed: false,
+          checks: [],
+          firstError: 'Please select a scholarship program before proceeding.',
+          failedKey: 'availability',
+        };
       }
 
       const checks = [];
@@ -652,7 +773,7 @@ export default function App() {
         passed: !hasExisting,
         detail: !hasExisting
           ? 'No prior scholarship application found for this student'
-          : `Blocked: Already applied to "${existingApplication.scholarshipTitle}"`,
+          : `Under the One-Scholarship Fair Policy, your account and School ID are already bound to "${existingApplication.scholarshipTitle}".`,
       });
 
       const hasPersonal =
@@ -668,7 +789,7 @@ export default function App() {
         passed: hasPersonal,
         detail: hasPersonal
           ? `${profile.name} • ${profile.age} yrs old (${profile.sex}) • DOB: ${profile.birthdate}`
-          : 'Complete First Name, Last Name, Age, Gender, and Birthdate in Profile',
+          : 'Please complete your First Name, Last Name, Birthdate, Age, and Gender in the Registry Profile tab.',
       });
 
       const sidClean = normalizeSchoolId(profile?.schoolId);
@@ -681,7 +802,7 @@ export default function App() {
         passed: hasAcademic,
         detail: hasAcademic
           ? `ID: ${profile.schoolId} • ${univClean}`
-          : 'Valid School ID and University Attended are required',
+          : 'A valid School ID number and University Attended are required in your Registry Profile.',
       });
 
       const barangay = (profile?.barangay || '').trim();
@@ -692,7 +813,7 @@ export default function App() {
         passed: residencyOk,
         detail: residencyOk
           ? `Brgy. ${barangay} matches "${scholarship.barangayScope}"`
-          : `Residency mismatch: Your barangay (${barangay || 'None'}) is outside "${scholarship.barangayScope}"`,
+          : `Your registered residence (Brgy. ${barangay || 'Not Set'}) is outside the eligible scope ("${scholarship.barangayScope}") for this grant.`,
       });
 
       const reqs = scholarship.requirements || [];
@@ -706,7 +827,7 @@ export default function App() {
         passed: allReqsChecked,
         detail: allReqsChecked
           ? `All ${reqs.length} required document(s) verified ready`
-          : `Check off all requirements below (${checkedCount}/${reqs.length} verified)`,
+          : `Please confirm readiness for all required documents above (${checkedCount} of ${reqs.length} checked).`,
       });
 
       const remaining = Math.max(
@@ -727,8 +848,8 @@ export default function App() {
         detail: grantAvailable
           ? `Open • ${remaining} slot(s) left (Deadline: ${deadlineStr || 'TBA'})`
           : !notExpired
-          ? `Application deadline passed (${deadlineStr})`
-          : 'Scholarship is closed or all slots are full',
+          ? `The application period for this grant closed on ${deadlineStr}.`
+          : 'This scholarship program is currently closed or has reached its maximum slot allocation.',
       });
 
       const failedCheck = checks.find((c) => !c.passed);
@@ -736,6 +857,7 @@ export default function App() {
         passed: !failedCheck,
         checks,
         firstError: failedCheck ? failedCheck.detail : null,
+        failedKey: failedCheck ? failedCheck.key : null,
       };
     },
     [existingApplication, profile, checkBarangayMatch, checklists]
@@ -789,7 +911,10 @@ export default function App() {
 
     const verification = runSystemVerification(scholarship);
     if (!verification.passed) {
-      Alert.alert('Verification Failed', verification.firstError);
+      Alert.alert(
+        getVerificationErrorTitle(verification.failedKey),
+        verification.firstError
+      );
       return;
     }
 
@@ -811,8 +936,8 @@ export default function App() {
       if (existingUidApp || existingSidApp || existingIdApp) {
         const prior = existingUidApp || existingSidApp || existingIdApp;
         Alert.alert(
-          'Duplicate Application Blocked',
-          `This student (School ID ${profile.schoolId}) already applied for "${prior.scholarshipTitle}". Only one scholarship application is permitted.`
+          'One-Scholarship Policy Restriction',
+          `Official registry records show that School ID ${profile.schoolId} (${profile.name}) has already submitted an application for "${prior.scholarshipTitle}". Only one scholarship application is permitted per student.`
         );
         setSubmitting(false);
         return;
@@ -862,15 +987,15 @@ export default function App() {
       });
 
       Alert.alert(
-        'Verified & Submitted',
-        'Your application has been recorded and locked to your School ID and identity. Other scholarships are now restricted.'
+        'Official Pre-Application Submitted',
+        'Your application has been transmitted to the Barangay & SK Scholarship Office and locked to your School ID. You may monitor status updates in the My Application tab.'
       );
       setSelectedScholarship(null);
       setActiveTab('applications');
     } catch (err) {
       Alert.alert(
-        'Application Blocked',
-        err.message || 'Unable to submit application.'
+        'Application Transmission Error',
+        `Unable to submit your application to the Barangay Office (${err.message || 'Connection interrupted'}). Please check your internet connection and try again.`
       );
     } finally {
       setSubmitting(false);
@@ -1652,34 +1777,43 @@ function AuthScreen() {
     const numericAge = Number(age);
 
     if (!cleanLast || !cleanFirst) {
-      Alert.alert('Required Field', 'Please enter both your Last Name and First Name.');
+      Alert.alert(
+        'Incomplete Personal Information',
+        'Please enter both your Last Name and First Name as they appear on your official school and barangay records.'
+      );
       return false;
     }
 
     const computedAge = calculateAgeFromBirthdate(cleanBirth);
     if (computedAge === null) {
       Alert.alert(
-        'Birthdate Required',
-        'Please select your Birthdate from the calendar.'
+        'Birthdate Selection Required',
+        'Please select your official Date of Birth using the calendar picker to verify your applicant age.'
       );
       return false;
     }
 
     if (!numericAge || numericAge < 14 || numericAge > 70) {
-      Alert.alert('Invalid Age', 'Please enter a valid student age (14–70).');
+      Alert.alert(
+        'Applicant Age Requirement',
+        'Student applicants must be between 14 and 70 years of age to register in the Cebu Barangay Scholarship Registry.'
+      );
       return false;
     }
 
     if (Math.abs(numericAge - computedAge) > 1) {
       Alert.alert(
-        'Age & Birthdate Mismatch',
-        `Your entered age (${numericAge}) does not match your birthdate (${cleanBirth}).`
+        'Age and Birthdate Mismatch',
+        `Your entered age (${numericAge}) does not correspond with your selected birthdate (${cleanBirth}). Please verify your Date of Birth.`
       );
       return false;
     }
 
     if (gender !== 'Male' && gender !== 'Female') {
-      Alert.alert('Gender Required', 'Please select your gender from the dropdown.');
+      Alert.alert(
+        'Gender Selection Required',
+        'Please select your gender from the dropdown menu before proceeding to the next registration step.'
+      );
       return false;
     }
 
@@ -1689,17 +1823,26 @@ function AuthScreen() {
   const validatePageTwo = () => {
     const sidKey = normalizeSchoolId(schoolId);
     if (sidKey.length < 4) {
-      Alert.alert('School ID Required', 'Please enter your valid School ID number.');
+      Alert.alert(
+        'Valid School ID Required',
+        'Please enter your official School ID number (minimum of 4 alphanumeric characters) for student registry verification.'
+      );
       return false;
     }
 
     if (university.trim().length < 2) {
-      Alert.alert('University Required', 'Please enter the University you attend.');
+      Alert.alert(
+        'Educational Institution Required',
+        'Please enter the complete name of the school, college, or university you are currently attending.'
+      );
       return false;
     }
 
     if (barangay.trim().length < 2) {
-      Alert.alert('Barangay Required', 'Please enter your Cebu Barangay.');
+      Alert.alert(
+        'Cebu Barangay Residency Required',
+        'Please enter your official Cebu barangay of residence so the system can match you with eligible community grants.'
+      );
       return false;
     }
 
@@ -1721,7 +1864,10 @@ function AuthScreen() {
     Keyboard.dismiss();
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail || !password) {
-      Alert.alert('Missing Fields', 'Please enter your email address and password.');
+      Alert.alert(
+        'Incomplete Sign-In Credentials',
+        'Please enter both your registered email address and password to access the Cebu Barangay Scholarship Portal.'
+      );
       return;
     }
 
@@ -1729,7 +1875,8 @@ function AuthScreen() {
     try {
       await signInWithEmail(cleanEmail, password);
     } catch (err) {
-      Alert.alert('Sign In Error', err.message);
+      const notice = getSignInErrorAlert(err, cleanEmail);
+      Alert.alert(notice.title, notice.message);
     } finally {
       setLoading(false);
     }
@@ -1741,19 +1888,25 @@ function AuthScreen() {
 
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail || !cleanEmail.includes('@')) {
-      Alert.alert('Email Required', 'Please enter a valid email address.');
+      Alert.alert(
+        'Invalid Email Address',
+        'Please enter a valid email address (e.g., juandelacruz@email.com) to serve as your official student portal login.'
+      );
       return;
     }
 
     if (!password || password.length < 6) {
-      Alert.alert('Weak Password', 'Password must be at least 6 characters long.');
+      Alert.alert(
+        'Password Security Requirement',
+        'For your account security, please create a password containing at least 6 characters.'
+      );
       return;
     }
 
     if (password !== confirmPassword) {
       Alert.alert(
-        'Password Mismatch',
-        'Password and Confirm Password do not match. Please re-enter them.'
+        'Password Confirmation Mismatch',
+        'The passwords you entered do not match. Please re-enter and confirm your password carefully.'
       );
       return;
     }
@@ -1768,9 +1921,20 @@ function AuthScreen() {
     const cleanBrgy = barangay.trim();
 
     setLoading(true);
-    try {
-      const newUser = await signUpWithEmail(cleanEmail, password);
 
+    // Step 1: Create Authentication Credentials with dedicated auth error handling
+    let newUser = null;
+    try {
+      newUser = await signUpWithEmail(cleanEmail, password);
+    } catch (authErr) {
+      const notice = getSignUpErrorAlert(authErr, cleanEmail);
+      Alert.alert(notice.title, notice.message);
+      setLoading(false);
+      return;
+    }
+
+    // Step 2: Verify Registry Uniqueness & Sync Student Record
+    try {
       const sidKey = normalizeSchoolId(cleanSchoolId);
       const idKey = buildIdentityKey(cleanLast, cleanFirst, cleanBirth);
 
@@ -1788,14 +1952,18 @@ function AuthScreen() {
         if (existingSidApp || existingIdApp) {
           const priorApp = existingSidApp || existingIdApp;
           Alert.alert(
-            'Registration Blocked — Scholarship Already Applied',
-            `A student matching School ID "${cleanSchoolId}" or your personal details has already applied for "${priorApp.scholarshipTitle}". Duplicate accounts are not allowed.`
+            'Scholarship Application Already on File',
+            `A student matching School ID "${cleanSchoolId}" or your personal identity has already submitted an application for "${priorApp.scholarshipTitle}". Under the One-Scholarship Fair Policy, duplicate accounts and multiple applications are prohibited.`
+          );
+        } else if (existingSidUser) {
+          Alert.alert(
+            'Duplicate School ID Detected',
+            `School ID "${existingSidUser.schoolId}" is already registered in the Cebu Barangay Scholarship Registry under ${existingSidUser.fullName}. Each student is permitted only one official portal account. Please sign in using your existing credentials.`
           );
         } else {
-          const priorAcc = existingSidUser || existingIdUser;
           Alert.alert(
-            'Registration Blocked — Account Already Exists',
-            `An account is already registered for School ID "${priorAcc.schoolId}" (${priorAcc.fullName}). Please sign in with your existing email instead.`
+            'Duplicate Student Identity Detected',
+            `An official student record matching ${cleanFirst} ${cleanLast} (Born ${cleanBirth}) already exists in the Cebu Barangay Scholarship Registry under ${existingIdUser.fullName}. Duplicate accounts are not permitted.`
           );
         }
         setLoading(false);
@@ -1838,10 +2006,10 @@ function AuthScreen() {
           createdAt: now,
         }),
       ]);
-    } catch (err) {
+    } catch (syncErr) {
       Alert.alert(
-        'Database Sync Error',
-        `${err.message}. Please ensure your Firebase Realtime Database Rules are published, then complete your profile in the Registry Profile tab.`
+        'Registry Synchronization Notice',
+        `Your portal login credentials were created, but your student profile could not be synced to the Barangay Registry (${syncErr.message || 'Network interruption'}). Please sign in and complete your details in the Registry Profile tab.`
       );
     } finally {
       setLoading(false);
@@ -2280,7 +2448,6 @@ function AuthScreen() {
         </ScrollView>
       </KeyboardAvoidingView>
 
-      {/* Birthdate Calendar Modal */}
       <BirthdateCalendarModal
         visible={birthdateModalOpen}
         value={birthdate}
@@ -2288,7 +2455,6 @@ function AuthScreen() {
         onClose={() => setBirthdateModalOpen(false)}
       />
 
-      {/* Gender Dropdown Modal */}
       <Modal
         visible={genderDropdownOpen}
         transparent
@@ -2394,50 +2560,68 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
     const cleanBrgy = barangay.trim();
 
     if (!cleanLast || !cleanFirst) {
-      Alert.alert('Required Field', 'Please enter both your Last Name and First Name.');
+      Alert.alert(
+        'Incomplete Personal Information',
+        'Please enter both your Last Name and First Name as they appear on your official school and barangay records.'
+      );
       return;
     }
 
     const computedAge = calculateAgeFromBirthdate(cleanBirth);
     if (computedAge === null) {
       Alert.alert(
-        'Birthdate Required',
-        'Please select your Birthdate from the calendar.'
+        'Birthdate Selection Required',
+        'Please select your official Date of Birth using the calendar picker.'
       );
       return;
     }
 
     if (!numericAge || numericAge < 14 || numericAge > 70) {
-      Alert.alert('Invalid Age', 'Please enter a valid student age (14–70).');
+      Alert.alert(
+        'Applicant Age Requirement',
+        'Student applicants must be between 14 and 70 years of age in the Cebu Barangay Scholarship Registry.'
+      );
       return;
     }
 
     if (Math.abs(numericAge - computedAge) > 1) {
       Alert.alert(
-        'Age & Birthdate Mismatch',
-        `Your entered age (${numericAge}) does not match your birthdate (${cleanBirth}).`
+        'Age and Birthdate Mismatch',
+        `Your entered age (${numericAge}) does not correspond with your selected birthdate (${cleanBirth}). Please verify your Date of Birth.`
       );
       return;
     }
 
     if (cleanSex !== 'Male' && cleanSex !== 'Female') {
-      Alert.alert('Gender Required', 'Please select your gender from the dropdown.');
+      Alert.alert(
+        'Gender Selection Required',
+        'Please select your gender from the dropdown menu.'
+      );
       return;
     }
 
     const newSidKey = normalizeSchoolId(cleanSchoolId);
     if (newSidKey.length < 4) {
-      Alert.alert('School ID Required', 'Please enter a valid School ID number.');
+      Alert.alert(
+        'Valid School ID Required',
+        'Please enter your official School ID number (minimum of 4 alphanumeric characters).'
+      );
       return;
     }
 
     if (cleanUniv.length < 2) {
-      Alert.alert('University Required', 'Please enter the University you attend.');
+      Alert.alert(
+        'Educational Institution Required',
+        'Please enter the complete name of the school, college, or university you attend.'
+      );
       return;
     }
 
     if (cleanBrgy.length < 2) {
-      Alert.alert('Barangay Required', 'Please enter your Cebu Barangay.');
+      Alert.alert(
+        'Cebu Barangay Residency Required',
+        'Please enter your official Cebu barangay of residence.'
+      );
       return;
     }
 
@@ -2459,8 +2643,8 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
 
       if (sidOwner && sidOwner.uid && sidOwner.uid !== user.uid) {
         Alert.alert(
-          'School ID Already Registered',
-          `School ID "${cleanSchoolId}" belongs to another student account (${sidOwner.fullName}).`
+          'School ID Already Assigned',
+          `School ID "${cleanSchoolId}" is already registered to another student (${sidOwner.fullName}) in the Cebu Barangay Scholarship Registry. Please verify your School ID number.`
         );
         setSaving(false);
         return;
@@ -2468,8 +2652,8 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
 
       if (idOwner && idOwner.uid && idOwner.uid !== user.uid) {
         Alert.alert(
-          'Duplicate Identity Detected',
-          `A student with the name ${cleanFirst} ${cleanLast} and birthdate ${cleanBirth} is already registered under another account.`
+          'Duplicate Student Identity Conflict',
+          `Another registered student account already matches ${cleanFirst} ${cleanLast} (Born ${cleanBirth}) in the Cebu Barangay Scholarship Registry.`
         );
         setSaving(false);
         return;
@@ -2477,8 +2661,8 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
 
       if (sidAppOwner && sidAppOwner.uid && sidAppOwner.uid !== user.uid) {
         Alert.alert(
-          'Scholarship Lock Conflict',
-          `School ID "${cleanSchoolId}" already has a scholarship application under another account.`
+          'Active Scholarship Lock Conflict',
+          `School ID "${cleanSchoolId}" is already linked to an active scholarship application under another student account.`
         );
         setSaving(false);
         return;
@@ -2486,8 +2670,8 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
 
       if (idAppOwner && idAppOwner.uid && idAppOwner.uid !== user.uid) {
         Alert.alert(
-          'Scholarship Lock Conflict',
-          'Another account matching this student identity already applied for a scholarship.'
+          'Active Scholarship Lock Conflict',
+          'Another student account matching your updated personal identity is already linked to an active scholarship application.'
         );
         setSaving(false);
         return;
@@ -2582,11 +2766,14 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
       }
 
       Alert.alert(
-        'Registry Profile Updated',
-        'All your student details have been saved and synced to the Barangay Admin Portal.'
+        'Official Registry Profile Updated',
+        'Your personal and academic records have been saved and synchronized with the Barangay & SK Scholarship Office.'
       );
     } catch (err) {
-      Alert.alert('Update Error', err.message);
+      Alert.alert(
+        'Registry Profile Update Failed',
+        `Unable to save your updated details to the Cebu Barangay Scholarship Registry (${err.message || 'Connection interrupted'}). Please check your internet connection and try again.`
+      );
     } finally {
       setSaving(false);
     }
@@ -2824,7 +3011,6 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
           <Text style={styles.logoutBtnText}>Sign Out</Text>
         </TouchableOpacity>
 
-        {/* Birthdate Calendar Modal */}
         <BirthdateCalendarModal
           visible={birthdateModalOpen}
           value={birthdate}
@@ -2832,7 +3018,6 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
           onClose={() => setBirthdateModalOpen(false)}
         />
 
-        {/* Gender Dropdown Modal */}
         <Modal
           visible={genderDropdownOpen}
           transparent
@@ -3528,7 +3713,6 @@ const styles = StyleSheet.create({
   dropdownOptionText: { fontSize: 15, color: '#1E293B', fontWeight: '600' },
   dropdownOptionTextSelected: { color: '#0F766E', fontWeight: '700' },
   dropdownCheck: { fontSize: 15, fontWeight: '800', color: '#0F766E' },
-  /* Calendar Modal Styles */
   calendarBackdrop: {
     flex: 1,
     backgroundColor: 'rgba(15, 23, 42, 0.58)',
