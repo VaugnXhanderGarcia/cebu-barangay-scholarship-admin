@@ -15,6 +15,7 @@ import {
   StatusBar,
   Keyboard,
   KeyboardAvoidingView,
+  useWindowDimensions,
 } from 'react-native';
 import {
   subscribeAuth,
@@ -36,6 +37,8 @@ const STATUS_META = {
   approved: { label: 'Approved', bg: '#D1FAE5', text: '#065F46', step: 3 },
   needs_revision: { label: 'Needs Revision', bg: '#FEE2E2', text: '#991B1B', step: 2 },
 };
+
+const TAB_KEYS = ['home', 'applications', 'profile'];
 
 const GENDER_OPTIONS = ['Male', 'Female'];
 
@@ -614,6 +617,8 @@ function BirthdateCalendarModal({ visible, value, onSelect, onClose }) {
 
 export default function App() {
   const keyboardHeight = useKeyboardHeight();
+  const { width: screenWidth } = useWindowDimensions();
+  const pagerRef = useRef(null);
 
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
@@ -632,6 +637,31 @@ export default function App() {
   const [schoolIdAppLock, setSchoolIdAppLock] = useState(null);
   const [identityAppLock, setIdentityAppLock] = useState(null);
   const [checklists, setChecklists] = useState({});
+
+  const navigateToTab = useCallback(
+    (tabKey) => {
+      Keyboard.dismiss();
+      setActiveTab(tabKey);
+      const index = TAB_KEYS.indexOf(tabKey);
+      if (index >= 0 && pagerRef.current) {
+        pagerRef.current.scrollTo({ x: index * screenWidth, animated: true });
+      }
+    },
+    [screenWidth]
+  );
+
+  const handlePagerMomentumEnd = useCallback(
+    (e) => {
+      const offsetX = e.nativeEvent.contentOffset.x;
+      const pageIndex = Math.round(offsetX / Math.max(1, screenWidth));
+      const nextKey = TAB_KEYS[pageIndex];
+      if (nextKey && nextKey !== activeTab) {
+        Keyboard.dismiss();
+        setActiveTab(nextKey);
+      }
+    },
+    [screenWidth, activeTab]
+  );
 
   useEffect(() => {
     const unsubAuth = subscribeAuth((currentUser) => {
@@ -991,7 +1021,7 @@ export default function App() {
         'Your application has been transmitted to the Barangay & SK Scholarship Office and locked to your School ID. You may monitor status updates in the My Application tab.'
       );
       setSelectedScholarship(null);
-      setActiveTab('applications');
+      navigateToTab('applications');
     } catch (err) {
       Alert.alert(
         'Application Transmission Error',
@@ -1099,21 +1129,33 @@ export default function App() {
           ) : (
             <TouchableOpacity
               style={styles.incompleteBanner}
-              onPress={() => setActiveTab('profile')}
+              onPress={() => navigateToTab('profile')}
             >
               <Text style={styles.incompleteBannerTitle}>
                 ACTION REQUIRED: COMPLETE REGISTRY PROFILE
               </Text>
               <Text style={styles.incompleteBannerText}>
-                Signed in as {user.email}. Tap here to save your School ID,
-                University, and Barangay to the official database →
+                Signed in as {user.email}. Tap or swipe to Registry Profile to
+                save your School ID, University, and Barangay →
               </Text>
             </TouchableOpacity>
           ))}
       </View>
 
-      {activeTab === 'home' && (
-        <View style={styles.flex1}>
+      {/* HORIZONTAL SWIPEABLE DASHBOARD PAGER */}
+      <ScrollView
+        ref={pagerRef}
+        horizontal
+        pagingEnabled
+        showsHorizontalScrollIndicator={false}
+        bounces={false}
+        scrollEnabled={keyboardHeight === 0}
+        onMomentumScrollEnd={handlePagerMomentumEnd}
+        keyboardShouldPersistTaps="handled"
+        style={styles.flex1}
+      >
+        {/* PAGE 1: SCHOLARSHIPS DIRECTORY */}
+        <View style={[styles.flex1, { width: screenWidth }]}>
           {!isHomeTyping && announcements.length > 0 && (
             <View style={styles.announcementBox}>
               <View style={styles.announcementHeaderRow}>
@@ -1131,7 +1173,7 @@ export default function App() {
           {!isHomeTyping && existingApplication && (
             <TouchableOpacity
               style={styles.lockBanner}
-              onPress={() => setActiveTab('applications')}
+              onPress={() => navigateToTab('applications')}
             >
               <Text style={styles.lockBannerTitle}>
                 1-SCHOLARSHIP FAIR POLICY ACTIVE
@@ -1141,7 +1183,7 @@ export default function App() {
                 <Text style={{ fontWeight: '700' }}>
                   {existingApplication.scholarshipTitle}
                 </Text>
-                . Tap to open status tracker →
+                . Tap or swipe left to view tracker →
               </Text>
             </TouchableOpacity>
           )}
@@ -1223,7 +1265,7 @@ export default function App() {
             keyboardDismissMode="on-drag"
             contentContainerStyle={[
               styles.listPadding,
-              { paddingBottom: keyboardHeight > 0 ? keyboardHeight + 28 : 20 },
+              { paddingBottom: keyboardHeight > 0 ? keyboardHeight + 28 : 24 },
             ]}
             ListEmptyComponent={
               <View style={styles.emptyBox}>
@@ -1365,147 +1407,150 @@ export default function App() {
             }}
           />
         </View>
-      )}
 
-      {activeTab === 'applications' && (
-        <FlatList
-          data={myApplications}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.listPadding}
-          ListHeaderComponent={
-            <View style={styles.policyNoteCard}>
-              <Text style={styles.policyNoteTitle}>
-                Official Applicant Tracking • 1-Grant Fair Policy
-              </Text>
-              <Text style={styles.policyNoteBody}>
-                Bound to School ID {profile?.schoolId || 'N/A'} (
-                {profile?.name || 'Student'}). Decisions made by your Barangay
-                Admin update here in real time.
-              </Text>
-            </View>
-          }
-          ListEmptyComponent={
-            <View style={styles.emptyBox}>
-              <Text style={styles.emptyTitle}>No Applications Submitted</Text>
-              <Text style={styles.mutedText}>
-                Select any open scholarship from the directory to verify your
-                details and apply.
-              </Text>
-            </View>
-          }
-          renderItem={({ item }) => {
-            const meta = STATUS_META[item.status] || STATUS_META.pending;
-            const currentStep = meta.step || 1;
-            const isRevision = item.status === 'needs_revision';
-
-            return (
-              <View style={styles.card}>
-                <View style={styles.cardTopRow}>
-                  <View style={[styles.badge, { backgroundColor: meta.bg }]}>
-                    <Text style={[styles.badgeText, { color: meta.text }]}>
-                      {meta.label}
-                    </Text>
-                  </View>
-                  <View style={styles.refCodePill}>
-                    <Text style={styles.refCodeText}>
-                      REF: {formatRefCode(item.id)}
-                    </Text>
-                  </View>
-                </View>
-
-                <Text style={styles.cardTitle}>{item.scholarshipTitle}</Text>
-                <Text style={styles.verifiedTag}>
-                  ✓ {item.studentName} • ID: {item.studentSchoolId} (
-                  {item.studentUniversity})
+        {/* PAGE 2: MY APPLICATION STATUS TRACKER */}
+        <View style={[styles.flex1, { width: screenWidth }]}>
+          <FlatList
+            data={myApplications}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={styles.listPadding}
+            ListHeaderComponent={
+              <View style={styles.policyNoteCard}>
+                <Text style={styles.policyNoteTitle}>
+                  Official Applicant Tracking • 1-Grant Fair Policy
                 </Text>
-                <Text style={styles.mutedSmall}>
-                  Submitted on{' '}
-                  {item.timestamp
-                    ? new Date(item.timestamp).toLocaleDateString()
-                    : 'N/A'}
+                <Text style={styles.policyNoteBody}>
+                  Bound to School ID {profile?.schoolId || 'N/A'} (
+                  {profile?.name || 'Student'}). Decisions made by your Barangay
+                  Admin update here in real time.
                 </Text>
+              </View>
+            }
+            ListEmptyComponent={
+              <View style={styles.emptyBox}>
+                <Text style={styles.emptyTitle}>No Applications Submitted</Text>
+                <Text style={styles.mutedText}>
+                  Swipe right to the Scholarships directory to verify your
+                  details and apply.
+                </Text>
+              </View>
+            }
+            renderItem={({ item }) => {
+              const meta = STATUS_META[item.status] || STATUS_META.pending;
+              const currentStep = meta.step || 1;
+              const isRevision = item.status === 'needs_revision';
 
-                <View style={styles.lifecycleBox}>
-                  {[
-                    { step: 1, label: 'Submitted' },
-                    {
-                      step: 2,
-                      label: isRevision
-                        ? 'Needs Revision'
-                        : 'Review / Interview',
-                    },
-                    { step: 3, label: 'Approved' },
-                  ].map((stage, idx) => {
-                    const done = currentStep >= stage.step;
-                    const alertStage = isRevision && stage.step === 2;
-                    return (
-                      <View key={stage.step} style={styles.lifecycleItem}>
-                        <View style={styles.lifecycleTop}>
-                          <View
+              return (
+                <View style={styles.card}>
+                  <View style={styles.cardTopRow}>
+                    <View style={[styles.badge, { backgroundColor: meta.bg }]}>
+                      <Text style={[styles.badgeText, { color: meta.text }]}>
+                        {meta.label}
+                      </Text>
+                    </View>
+                    <View style={styles.refCodePill}>
+                      <Text style={styles.refCodeText}>
+                        REF: {formatRefCode(item.id)}
+                      </Text>
+                    </View>
+                  </View>
+
+                  <Text style={styles.cardTitle}>{item.scholarshipTitle}</Text>
+                  <Text style={styles.verifiedTag}>
+                    ✓ {item.studentName} • ID: {item.studentSchoolId} (
+                    {item.studentUniversity})
+                  </Text>
+                  <Text style={styles.mutedSmall}>
+                    Submitted on{' '}
+                    {item.timestamp
+                      ? new Date(item.timestamp).toLocaleDateString()
+                      : 'N/A'}
+                  </Text>
+
+                  <View style={styles.lifecycleBox}>
+                    {[
+                      { step: 1, label: 'Submitted' },
+                      {
+                        step: 2,
+                        label: isRevision
+                          ? 'Needs Revision'
+                          : 'Review / Interview',
+                      },
+                      { step: 3, label: 'Approved' },
+                    ].map((stage, idx) => {
+                      const done = currentStep >= stage.step;
+                      const alertStage = isRevision && stage.step === 2;
+                      return (
+                        <View key={stage.step} style={styles.lifecycleItem}>
+                          <View style={styles.lifecycleTop}>
+                            <View
+                              style={[
+                                styles.lifecycleDot,
+                                done && {
+                                  backgroundColor: alertStage
+                                    ? '#DC2626'
+                                    : '#0F766E',
+                                  borderColor: alertStage ? '#DC2626' : '#0F766E',
+                                },
+                              ]}
+                            >
+                              <Text style={styles.lifecycleDotText}>
+                                {done ? (alertStage ? '!' : '✓') : stage.step}
+                              </Text>
+                            </View>
+                            {idx < 2 && (
+                              <View
+                                style={[
+                                  styles.lifecycleLine,
+                                  currentStep > stage.step && {
+                                    backgroundColor: '#0F766E',
+                                  },
+                                ]}
+                              />
+                            )}
+                          </View>
+                          <Text
                             style={[
-                              styles.lifecycleDot,
+                              styles.lifecycleLabel,
                               done && {
-                                backgroundColor: alertStage
-                                  ? '#DC2626'
-                                  : '#0F766E',
-                                borderColor: alertStage ? '#DC2626' : '#0F766E',
+                                color: alertStage ? '#B91C1C' : '#0F766E',
+                                fontWeight: '700',
                               },
                             ]}
                           >
-                            <Text style={styles.lifecycleDotText}>
-                              {done ? (alertStage ? '!' : '✓') : stage.step}
-                            </Text>
-                          </View>
-                          {idx < 2 && (
-                            <View
-                              style={[
-                                styles.lifecycleLine,
-                                currentStep > stage.step && {
-                                  backgroundColor: '#0F766E',
-                                },
-                              ]}
-                            />
-                          )}
+                            {stage.label}
+                          </Text>
                         </View>
-                        <Text
-                          style={[
-                            styles.lifecycleLabel,
-                            done && {
-                              color: alertStage ? '#B91C1C' : '#0F766E',
-                              fontWeight: '700',
-                            },
-                          ]}
-                        >
-                          {stage.label}
-                        </Text>
-                      </View>
-                    );
-                  })}
+                      );
+                    })}
+                  </View>
+
+                  <View style={styles.remarkBox}>
+                    <Text style={styles.remarkLabel}>
+                      Official Barangay Office Remarks:
+                    </Text>
+                    <Text style={styles.remarkText}>
+                      {item.remarks || 'No remarks yet.'}
+                    </Text>
+                  </View>
                 </View>
+              );
+            }}
+          />
+        </View>
 
-                <View style={styles.remarkBox}>
-                  <Text style={styles.remarkLabel}>
-                    Official Barangay Office Remarks:
-                  </Text>
-                  <Text style={styles.remarkText}>
-                    {item.remarks || 'No remarks yet.'}
-                  </Text>
-                </View>
-              </View>
-            );
-          }}
-        />
-      )}
+        {/* PAGE 3: REGISTRY PROFILE */}
+        <View style={[styles.flex1, { width: screenWidth }]}>
+          <ProfileScreen
+            user={user}
+            profile={profile}
+            existingApplication={existingApplication}
+            myApplications={myApplications}
+          />
+        </View>
+      </ScrollView>
 
-      {activeTab === 'profile' && (
-        <ProfileScreen
-          user={user}
-          profile={profile}
-          existingApplication={existingApplication}
-          myApplications={myApplications}
-        />
-      )}
-
+      {/* BOTTOM NAVIGATION BAR (LIFTED ABOVE PHONE TOUCHSCREEN BUTTONS) */}
       {keyboardHeight === 0 && (
         <View style={styles.tabBar}>
           {[
@@ -1519,16 +1564,14 @@ export default function App() {
             <TouchableOpacity
               key={tab.key}
               style={styles.tabItem}
-              onPress={() => {
-                Keyboard.dismiss();
-                setActiveTab(tab.key);
-              }}
+              onPress={() => navigateToTab(tab.key)}
             >
               <Text
                 style={[
                   styles.tabText,
                   activeTab === tab.key && styles.tabTextActive,
                 ]}
+                numberOfLines={1}
               >
                 {tab.label}
               </Text>
@@ -1922,7 +1965,6 @@ function AuthScreen() {
 
     setLoading(true);
 
-    // Step 1: Create Authentication Credentials with dedicated auth error handling
     let newUser = null;
     try {
       newUser = await signUpWithEmail(cleanEmail, password);
@@ -1933,7 +1975,6 @@ function AuthScreen() {
       return;
     }
 
-    // Step 2: Verify Registry Uniqueness & Sync Student Record
     try {
       const sidKey = normalizeSchoolId(cleanSchoolId);
       const idKey = buildIdentityKey(cleanLast, cleanFirst, cleanBirth);
@@ -2042,7 +2083,7 @@ function AuthScreen() {
             styles.authContainer,
             {
               justifyContent: keyboardHeight > 0 ? 'flex-start' : 'center',
-              paddingBottom: keyboardHeight > 0 ? keyboardHeight + 48 : 32,
+              paddingBottom: keyboardHeight > 0 ? keyboardHeight + 48 : 36,
             },
           ]}
         >
@@ -2792,7 +2833,7 @@ function ProfileScreen({ user, profile, existingApplication, myApplications }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={[
           styles.listPadding,
-          { paddingBottom: keyboardHeight > 0 ? keyboardHeight + 48 : 24 },
+          { paddingBottom: keyboardHeight > 0 ? keyboardHeight + 48 : 28 },
         ]}
       >
         <View style={styles.card}>
@@ -3491,20 +3532,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: '#FFFFFF',
     borderTopWidth: 1,
-    borderTopColor: '#E2E8F0',
+    borderTopColor: '#CBD5E1',
+    paddingTop: 10,
+    paddingBottom: Platform.OS === 'android' ? 48 : 28,
+    elevation: 10,
+    shadowColor: '#0F172A',
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
   },
   tabItem: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 13,
+    paddingVertical: 6,
+    paddingHorizontal: 4,
     position: 'relative',
   },
-  tabText: { fontSize: 13, fontWeight: '600', color: '#64748B' },
-  tabTextActive: { color: '#0F766E', fontWeight: '700' },
+  tabText: { fontSize: 12, fontWeight: '600', color: '#64748B' },
+  tabTextActive: { color: '#0F766E', fontWeight: '800' },
   tabIndicator: {
     position: 'absolute',
-    top: 0,
-    width: '60%',
+    top: -10,
+    width: '62%',
     height: 3,
     backgroundColor: '#0F766E',
     borderRadius: 2,
@@ -3520,7 +3569,11 @@ const styles = StyleSheet.create({
   },
   backBtn: { fontSize: 15, fontWeight: '700', color: '#0F766E' },
   modalHeaderTitle: { fontSize: 16, fontWeight: '800', color: '#0F172A' },
-  modalBody: { padding: 18, gap: 16 },
+  modalBody: {
+    padding: 18,
+    paddingBottom: Platform.OS === 'android' ? 56 : 36,
+    gap: 16,
+  },
   detailHeroCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
